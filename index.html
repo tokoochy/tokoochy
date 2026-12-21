@@ -911,6 +911,16 @@
       transform: translateX(-50%) translateY(0);
     }
   </style>
+  <!-- Preload Editing App Images for Instant Display -->
+  <link rel="preload" as="image" href="Capcut.JPG" />
+  <link rel="preload" as="image" href="Canva.JPG" />
+  <link rel="preload" as="image" href="Vsco.JPG" />
+  <link rel="preload" as="image" href="Picsart.JPG" />
+  <link rel="preload" as="image" href="Wink.JPG" />
+  <link rel="preload" as="image" href="Meitu.JPG" />
+  <link rel="preload" as="image" href="oldroll.JPG" />
+  <link rel="preload" as="image" href="dazzcam.JPG" />
+  <link rel="preload" as="image" href="ibispaintx.JPG" />
 </head>
 <body>
   <!-- Subtle Tropical Palm Leaves in Background Corners -->
@@ -1774,7 +1784,9 @@
             data-key="${key}"
             alt="${safeAlt}"
             class="w-full h-full object-cover"
-            decoding="async"
+            loading="eager"
+            decoding="sync"
+            fetchpriority="high"
           />
         `;
       }
@@ -1800,7 +1812,9 @@
           data-attempt="0"
           alt="${safeAlt}"
           class="w-full h-full object-cover"
-          decoding="async"
+          loading="eager"
+          decoding="sync"
+          fetchpriority="high"
           onload="handleProductImgLoad(this)"
           onerror="tryNextProductImg(this)"
         />
@@ -1814,27 +1828,29 @@
     // Preload ringan di latar belakang setelah halaman awal selesai dimuat
     // sehingga saat kategori dibuka, foto sudah masuk cache browser
     function preloadProductImages() {
-      const keys = Object.keys(PRODUCT_IMAGE_MAP);
+      const priorityKeys = [
+        'capcut', 'canva', 'vsco', 'picsart', 'wink', 'meitu',
+        'oldroll', 'dazz cam', 'ibis paint x'
+      ];
+      const allKeys = [...priorityKeys, ...Object.keys(PRODUCT_IMAGE_MAP)];
       const uniqueFirst = new Set();
-      keys.forEach((key) => {
+      allKeys.forEach((key) => {
         const list = PRODUCT_IMAGE_MAP[key];
         if (list && list[0] && !uniqueFirst.has(list[0])) {
           uniqueFirst.add(list[0]);
           const img = new Image();
-          img.decoding = 'async';
-          img.onload = () => { resolvedImageCache[key] = list[0]; };
+          img.decoding = 'sync';
+          img.fetchPriority = priorityKeys.includes(key) ? 'high' : 'auto';
+          img.onload = () => {
+            resolvedImageCache[key] = list[0];
+            if (img.decode) { img.decode().catch(() => {}); }
+          };
           img.src = list[0];
         }
       });
     }
 
-    window.addEventListener('load', () => {
-      if ('requestIdleCallback' in window) {
-        requestIdleCallback(preloadProductImages, { timeout: 1500 });
-      } else {
-        setTimeout(preloadProductImages, 600);
-      }
-    });
+    preloadProductImages();
 
     function backToCategoryItems() {
       hideAllPanels();
