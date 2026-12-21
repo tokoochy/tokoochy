@@ -1858,42 +1858,76 @@
       renderPricelistItems(currentCategory, document.getElementById('pricelistSearchInput').value);
     }
 
-    function renderPricelistItems(category, searchQuery = '') {
+    let pricelistDomInitialized = false;
+
+    function initPricelistDOM() {
+      if (pricelistDomInitialized) return;
       const grid = document.getElementById('pricelistItemsGrid');
-      const items = pricelistData[category] || [];
+      if (!grid) return;
+
+      const allCategories = Object.keys(pricelistData);
+      const cardsHTML = [];
+
+      allCategories.forEach((category) => {
+        const items = pricelistData[category] || [];
+        items.forEach((item, originalIndex) => {
+          const safeName = item.name.toLowerCase().replace(/"/g, '&quot;');
+          cardsHTML.push(`
+            <div
+              class="photo-frame flex flex-col hidden"
+              data-category="${category}"
+              data-name="${safeName}"
+            >
+              <div class="square-photo-box relative overflow-hidden">
+                ${getAppLogoHTML(item.name)}
+              </div>
+              <button
+                type="button"
+                class="item-name-tag w-full"
+                onclick="openProductPriceDetail('${category}', ${originalIndex})"
+              >
+                ${item.name.toUpperCase()}
+              </button>
+            </div>
+          `);
+        });
+      });
+
+      cardsHTML.push(`
+        <div id="pricelistEmptyState" class="col-span-2 cream-text-box text-center py-6 text-[#7a725a] hidden">
+          <i class="fa-solid fa-magnifying-glass mb-1.5 text-sm text-[#397EA7] block"></i>
+          Aplikasi tidak ditemukan
+        </div>
+      `);
+
+      grid.innerHTML = cardsHTML.join('');
+      pricelistDomInitialized = true;
+    }
+
+    function renderPricelistItems(category, searchQuery = '') {
+      initPricelistDOM();
+      const grid = document.getElementById('pricelistItemsGrid');
+      const emptyState = document.getElementById('pricelistEmptyState');
       const keyword = searchQuery.trim().toLowerCase();
 
-      const filteredItems = items
-        .map((item, originalIndex) => ({ item, originalIndex }))
-        .filter(({ item }) => item.name.toLowerCase().includes(keyword));
+      const cards = grid.querySelectorAll('.photo-frame[data-category]');
+      let visibleCount = 0;
 
-      if (filteredItems.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-2 cream-text-box text-center py-6 text-[#7a725a]">
-            <i class="fa-solid fa-magnifying-glass mb-1.5 text-sm text-[#397EA7] block"></i>
-            Aplikasi tidak ditemukan
-          </div>
-        `;
-        return;
+      cards.forEach((card) => {
+        const matchCategory = card.getAttribute('data-category') === category;
+        const matchKeyword = !keyword || (card.getAttribute('data-name') || '').includes(keyword);
+        const shouldShow = matchCategory && matchKeyword;
+        card.classList.toggle('hidden', !shouldShow);
+        if (shouldShow) visibleCount += 1;
+      });
+
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', visibleCount > 0);
       }
-
-      grid.innerHTML = filteredItems
-        .map(({ item, originalIndex }) => `
-          <div class="photo-frame flex flex-col">
-            <div class="square-photo-box relative overflow-hidden">
-              ${getAppLogoHTML(item.name)}
-            </div>
-            <button
-              type="button"
-              class="item-name-tag w-full"
-              onclick="openProductPriceDetail('${category}', ${originalIndex})"
-            >
-              ${item.name.toUpperCase()}
-            </button>
-          </div>
-        `)
-        .join('');
     }
+
+    // Render seluruh kartu produk ke DOM sejak awal agar saat kategori dibuka tidak ada jeda render/decode
+    initPricelistDOM();
 
     function closeQrisModal() {
       const modal = document.getElementById('qrisModal');
