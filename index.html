@@ -911,16 +911,6 @@
       transform: translateX(-50%) translateY(0);
     }
   </style>
-  <!-- Preload Editing App Images for Instant Display -->
-  <link rel="preload" as="image" href="Capcut.JPG" />
-  <link rel="preload" as="image" href="Canva.JPG" />
-  <link rel="preload" as="image" href="Vsco.JPG" />
-  <link rel="preload" as="image" href="Picsart.JPG" />
-  <link rel="preload" as="image" href="Wink.JPG" />
-  <link rel="preload" as="image" href="Meitu.JPG" />
-  <link rel="preload" as="image" href="oldroll.JPG" />
-  <link rel="preload" as="image" href="dazzcam.JPG" />
-  <link rel="preload" as="image" href="ibispaintx.JPG" />
 </head>
 <body>
   <!-- Subtle Tropical Palm Leaves in Background Corners -->
@@ -1785,8 +1775,7 @@
             alt="${safeAlt}"
             class="w-full h-full object-cover"
             loading="eager"
-            decoding="sync"
-            fetchpriority="high"
+            decoding="async"
           />
         `;
       }
@@ -1813,8 +1802,7 @@
           alt="${safeAlt}"
           class="w-full h-full object-cover"
           loading="eager"
-          decoding="sync"
-          fetchpriority="high"
+          decoding="async"
           onload="handleProductImgLoad(this)"
           onerror="tryNextProductImg(this)"
         />
@@ -1824,33 +1812,6 @@
         </div>
       `;
     }
-
-    // Preload ringan di latar belakang setelah halaman awal selesai dimuat
-    // sehingga saat kategori dibuka, foto sudah masuk cache browser
-    function preloadProductImages() {
-      const priorityKeys = [
-        'capcut', 'canva', 'vsco', 'picsart', 'wink', 'meitu',
-        'oldroll', 'dazz cam', 'ibis paint x'
-      ];
-      const allKeys = [...priorityKeys, ...Object.keys(PRODUCT_IMAGE_MAP)];
-      const uniqueFirst = new Set();
-      allKeys.forEach((key) => {
-        const list = PRODUCT_IMAGE_MAP[key];
-        if (list && list[0] && !uniqueFirst.has(list[0])) {
-          uniqueFirst.add(list[0]);
-          const img = new Image();
-          img.decoding = 'sync';
-          img.fetchPriority = priorityKeys.includes(key) ? 'high' : 'auto';
-          img.onload = () => {
-            resolvedImageCache[key] = list[0];
-            if (img.decode) { img.decode().catch(() => {}); }
-          };
-          img.src = list[0];
-        }
-      });
-    }
-
-    preloadProductImages();
 
     function backToCategoryItems() {
       hideAllPanels();
