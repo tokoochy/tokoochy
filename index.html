@@ -862,7 +862,7 @@
       border: 1.5px solid var(--travertine);
       border-radius: 10px;
       padding: 8px 12px;
-      font-family: 'Fredoka', sans-serif;
+      font-family: 'Poppins', sans-serif;
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-main);
@@ -1498,6 +1498,13 @@
           ]
         },
         {
+          name: 'VSCO',
+          sections: [
+            { title: 'Pro (iOS)', items: ['1 tahun — 17.000'] },
+            { title: 'Plus (Android)', items: ['1 tahun — 17.000'] }
+          ]
+        },
+        {
           name: 'PICSART',
           sections: [
             { title: 'Sharing', items: ['1 hari — 2.000', '3 hari — 3.000', '7 hari — 5.000', '1 bulan — 10.000', '2 bulan — 15.000'] },
@@ -1508,7 +1515,7 @@
           name: 'WINK',
           sections: [
             { title: 'Sharing', items: ['7 hari — 20.000'] },
-            { title: 'Private', items: ['7 hari — Tanya admin'] },
+            { title: 'Private', items: ['7 hari'] },
             { title: 'VIP', items: ['7 hari — 12.000'] },
             { title: 'VIP+', items: ['7 hari — 15.000'] }
           ]
@@ -1517,7 +1524,7 @@
           name: 'MEITU',
           sections: [
             { title: 'Sharing', items: ['1 bulan — 15.000'] },
-            { title: 'Private', items: ['7 hari — 40.000', '14 hari — Tanya admin'] },
+            { title: 'Private', items: ['7 hari — 40.000', '14 hari'] },
             { title: 'VIP', items: ['7 hari — 12.000'] },
             { title: 'VIP+', items: ['7 hari — 15.000'] }
           ]
@@ -1538,13 +1545,6 @@
           name: 'Ibis Paint X',
           sections: [
             { title: 'Sharing', items: ['1 tahun — 17.000'] }
-          ]
-        },
-        {
-          name: 'VSCO',
-          sections: [
-            { title: 'Pro (IOS)', items: ['1 tahun — 17.000'] },
-            { title: 'Plus (Android)', items: ['1 tahun — 17.000'] }
           ]
         }
       ],
@@ -1703,6 +1703,7 @@
       document.getElementById('orderWhatsAppBtn').href = buildWhatsAppUrl(`Halo Ochy, aku mau order ${item.name}`);
     }
 
+    // Ringkas & cepat: tanpa loop puluhan kombinasi path/folder yang bikin loading lama
     const PRODUCT_IMAGE_MAP = {
       'netflix': ['Netflix.JPG', 'netflix.jpg'],
       'disney+': ['Disney.JPG', 'disney.jpg'],
@@ -1712,18 +1713,18 @@
       'prime video': ['PrimeVideo.JPG', 'Prime Video.JPG', 'primevideo.jpg'],
       'iqiyi': ['Iqiyi.jpg', 'Iqiyi.JPG', 'iqiyi.jpg'],
       'vidio platinum': ['Vidio.JPG', 'vidio.jpg'],
-      'drama box': buildProductImageCandidates(['dramabox', 'drama box', 'DramaBox', 'DRAMA BOX']),
-      'dramabox': buildProductImageCandidates(['dramabox', 'drama box', 'DramaBox', 'DRAMA BOX']),
+      'drama box': ['DramaBox.JPG', 'Drama Box.JPG', 'dramabox.jpg', 'drama box.jpg'],
+      'dramabox': ['DramaBox.JPG', 'dramabox.jpg'],
       'capcut': ['Capcut.JPG', 'capcut.jpg'],
       'canva': ['Canva.JPG', 'canva.jpg'],
+      'vsco': ['Vsco.JPG', 'VSCO.JPG', 'vsco.jpg'],
       'picsart': ['Picsart.JPG', 'picsart.jpg'],
       'wink': ['Wink.JPG', 'wink.jpg'],
       'meitu': ['Meitu.JPG', 'meitu.jpg'],
-      'oldroll': buildProductImageCandidates(['oldroll', 'old roll', 'OldRoll', 'OLDROLL']),
-      'dazz cam': buildProductImageCandidates(['dazzcam', 'dazz cam', 'DazzCam', 'DAZZ CAM']),
-      'dazzcam': buildProductImageCandidates(['dazzcam', 'dazz cam', 'DazzCam', 'DAZZ CAM']),
-      'ibis paint x': buildProductImageCandidates(['ibispaintx', 'ibis paint x', 'IbisPaintX', 'IBIS PAINT X']),
-      'vsco': buildProductImageCandidates(['vsco', 'VSCO', 'Vsco']),
+      'oldroll': ['OldRoll.JPG', 'Oldroll.JPG', 'oldroll.jpg', 'OldRoll.png'],
+      'dazz cam': ['DazzCam.JPG', 'Dazz Cam.JPG', 'dazzcam.jpg', 'Dazzcam.JPG'],
+      'dazzcam': ['DazzCam.JPG', 'dazzcam.jpg'],
+      'ibis paint x': ['IbisPaintX.JPG', 'Ibis Paint X.JPG', 'ibispaintx.jpg', 'ibis paint x.jpg'],
       'quillbot': ['Quillbot.JPG', 'quillbot.jpg'],
       'chatgpt': ['Chat GPT.JPG', 'ChatGPT.JPG', 'chatgpt.jpg'],
       'grammarly': ['Grammarly.JPG', 'grammarly.jpg'],
@@ -1731,29 +1732,15 @@
       'gemini': ['Gemini.JPG', 'gemini.jpg']
     };
 
-    function buildProductImageCandidates(baseNames) {
-      const folders = ['', './', 'images/', 'img/', 'assets/'];
-      const exts = ['.JPG', '.jpg', '.PNG', '.png', '.JPEG', '.jpeg', '.webp', '.WEBP'];
-      const seen = new Set();
-      const result = [];
-
-      for (const folder of folders) {
-        for (const base of baseNames) {
-          for (const ext of exts) {
-            const path = folder + base + ext;
-            if (!seen.has(path)) {
-              seen.add(path);
-              result.push(path);
-            }
-          }
-        }
-      }
-      return result;
-    }
+    // Simpan cache gambar yang sudah berhasil ketemu agar tidak mencoba ulang saat pindah tab
+    const resolvedImageCache = {};
 
     function handleProductImgLoad(imgEl) {
+      const key = imgEl.getAttribute('data-key');
+      if (key) {
+        resolvedImageCache[key] = imgEl.getAttribute('src');
+      }
       imgEl.style.display = 'block';
-      imgEl.style.opacity = '1';
       if (imgEl.nextElementSibling) {
         imgEl.nextElementSibling.style.display = 'none';
       }
@@ -1777,9 +1764,22 @@
 
     function getAppLogoHTML(productName) {
       const key = (productName || '').trim().toLowerCase();
-      const mappedFiles = PRODUCT_IMAGE_MAP[key];
       const safeAlt = productName.replace(/"/g, '&quot;');
 
+      // Gunakan langsung URL yang sudah ter-cache jika sudah pernah berhasil dimuat
+      if (resolvedImageCache[key]) {
+        return `
+          <img
+            src="${resolvedImageCache[key]}"
+            data-key="${key}"
+            alt="${safeAlt}"
+            class="w-full h-full object-cover"
+            decoding="async"
+          />
+        `;
+      }
+
+      const mappedFiles = PRODUCT_IMAGE_MAP[key];
       if (!mappedFiles || mappedFiles.length === 0) {
         return `
           <div class="w-full h-full flex flex-col items-center justify-center text-[#7a725a]">
@@ -1795,20 +1795,46 @@
       return `
         <img
           src="${firstSrc}"
+          data-key="${key}"
           data-candidates="${remaining}"
           data-attempt="0"
           alt="${safeAlt}"
           class="w-full h-full object-cover"
-          style="opacity:0; transition:opacity 0.15s ease;"
+          decoding="async"
           onload="handleProductImgLoad(this)"
           onerror="tryNextProductImg(this)"
         />
-        <div class="w-full h-full flex-col items-center justify-center text-[#7a725a]" style="display:flex;">
+        <div class="w-full h-full flex-col items-center justify-center text-[#7a725a]" style="display:none;">
           <i class="fa-regular fa-image text-xl mb-1 text-[#397EA7] opacity-80"></i>
           <span class="font-['Fredoka'] text-xs font-semibold">Foto Produk</span>
         </div>
       `;
     }
+
+    // Preload ringan di latar belakang setelah halaman awal selesai dimuat
+    // sehingga saat kategori dibuka, foto sudah masuk cache browser
+    function preloadProductImages() {
+      const keys = Object.keys(PRODUCT_IMAGE_MAP);
+      const uniqueFirst = new Set();
+      keys.forEach((key) => {
+        const list = PRODUCT_IMAGE_MAP[key];
+        if (list && list[0] && !uniqueFirst.has(list[0])) {
+          uniqueFirst.add(list[0]);
+          const img = new Image();
+          img.decoding = 'async';
+          img.onload = () => { resolvedImageCache[key] = list[0]; };
+          img.src = list[0];
+        }
+      });
+    }
+
+    window.addEventListener('load', () => {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(preloadProductImages, { timeout: 1500 });
+      } else {
+        setTimeout(preloadProductImages, 600);
+      }
+    });
 
     function backToCategoryItems() {
       hideAllPanels();
@@ -1872,7 +1898,10 @@
       }
     });
 
-    // === KONFIGURASI TELEGRAM BOT (SIMULATED IN PREVIEW) ===
+    // === KONFIGURASI TELEGRAM BOT ===
+    const TELEGRAM_BOT_TOKEN = '9213466704:AAF5h2DmLpKQ4PbuTBWGKEUPlTFjl1INynQ';
+    const TELEGRAM_CHAT_ID = '6398556514';
+
     let cartItems = [];
     let pendingActionItem = null;
     let pendingCheckoutData = null;
@@ -2153,7 +2182,6 @@
       document.body.style.overflow = '';
     }
 
-    // Simulated Telegram Notification for Preview Mode
     async function sendTelegramNotif(buyerName, buyerWaRaw, checkoutData) {
       const normalizedWa = normalizeWaNumber(buyerWaRaw);
       const waLink = `https://wa.me/${normalizedWa}`;
@@ -2172,8 +2200,18 @@
         `💰 Total: ${checkoutData.totalPrice}\n` +
         `⏳ Status: Menunggu pembayaran QRIS`;
 
-      console.log('[Preview Mode] Telegram notification simulated:\n' + text);
-      return Promise.resolve({ ok: true });
+      try {
+        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: text
+          })
+        });
+      } catch (err) {
+        console.warn('Gagal kirim notif Telegram:', err);
+      }
     }
 
     async function submitBuyerInfoAndOpenQris() {
