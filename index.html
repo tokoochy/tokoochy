@@ -4,11 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Welcome! — Toko Ochy</title>
+  <!-- Ikon & Konfigurasi Home Screen iPhone / PWA -->
+  <meta name="theme-color" content="#397EA7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Toko Ochy" />
+  <link rel="apple-touch-icon" sizes="180x180" href="logo-ochy.PNG" />
+  <link rel="icon" type="image/png" href="logo-ochy.PNG" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Fredoka (weights 400, 500, 600, 700) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"
+  />
   <link
     href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"
     rel="stylesheet"
@@ -42,6 +54,10 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    a, button, input, select {
+      touch-action: manipulation;
     }
 
     /* Terapkan Fredoka ke teks saja, JANGAN ke ikon */
