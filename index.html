@@ -132,6 +132,7 @@
       overflow: hidden;
       position: relative;
       z-index: 10;
+      transition: max-width 0.28s ease;
     }
 
     /* Top Signboard Area */
@@ -184,6 +185,8 @@
     /* Unified Cream Card Shell */
     .folder-area {
       padding: 8px 16px 10px;
+      display: flex;
+      justify-content: center;
     }
 
     .unified-card-shell {
@@ -195,6 +198,22 @@
       border-radius: 26px;
       padding: 6px;
       box-shadow: 0 6px 18px rgba(42, 97, 131, 0.14);
+      transition: max-width 0.28s ease;
+    }
+
+    /* Responsive Auto-Scaling: Tablet & Desktop */
+    @media (min-width: 768px) {
+      .storefront-container,
+      .unified-card-shell {
+        max-width: 680px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .storefront-container,
+      .unified-card-shell {
+        max-width: 780px;
+      }
     }
 
     .unified-card-inner {
@@ -878,7 +897,7 @@
       border: 1.5px solid var(--travertine);
       border-radius: 10px;
       padding: 8px 12px;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Fredoka', sans-serif;
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-main);
@@ -944,7 +963,7 @@
   </div>
 
   <!-- MAIN STOREFRONT CONTAINER -->
-  <main class="storefront-container">
+  <main id="storefrontContainer" class="storefront-container">
     <!-- Top Cherries Jubilee Plaque ("Welcome!") -->
     <header class="top-header-area">
       <div class="wooden-sign">
@@ -1361,6 +1380,7 @@
             id="qrisImage"
             src="image_5a011a.PNG?v=2"
             alt="QRIS Toko Ochy"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
           <div class="w-full py-10 flex-col items-center justify-center text-[#7a725a] text-center" style="display:none;">
             <i class="fa-solid fa-qrcode text-3xl mb-1.5 text-[#397EA7] opacity-80"></i>
@@ -1990,12 +2010,10 @@
         return { valid: false, message: 'Masukkan nomor WhatsApp yang valid (diawali 08 atau 628, 10–13 digit).' };
       }
 
-      // Reject repeated identical digits (e.g., 08111111111, 08000000000, 08888888888)
       if (/^(\d)\1+$/.test(afterPrefix)) {
         return { valid: false, message: 'Nomor WhatsApp tidak valid. Jangan gunakan angka yang sama semua.' };
       }
 
-      // Reject simple sequential dummy patterns (ascending or descending)
       const seqAsc = '01234567890123456789';
       const seqDesc = '98765432109876543210';
       if (
