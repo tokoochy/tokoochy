@@ -96,22 +96,6 @@
       overflow-y: auto;
     }
 
-    /* Subtle Tropical Corner Sway */
-    @keyframes swayPalm {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(2deg); }
-    }
-
-    .animate-palm-left {
-      transform-origin: top left;
-      animation: swayPalm 6s ease-in-out infinite;
-    }
-
-    .animate-palm-right {
-      transform-origin: top right;
-      animation: swayPalm 6.5s ease-in-out infinite reverse;
-    }
-
     /* Main Storefront Container with Cendre Blue Vertical Stripes */
     .storefront-container {
       width: 100%;
@@ -525,20 +509,26 @@
     .btn-forest .split-btn-icon { color: var(--deathworld-forest); }
     .btn-forest .split-btn-label { background-color: var(--deathworld-forest); }
 
-    /* Muted Coming Soon Buttons */
+    /* Listening (#C48F3A) & Games (#7B523F) Coming Soon Buttons */
     .btn-muted-cherry {
-      border-color: #8a3a57;
-      box-shadow: 0 4px 12px rgba(181, 86, 121, 0.25);
+      border-color: #996B23;
+      box-shadow: 0 4px 12px rgba(196, 143, 58, 0.30);
     }
-    .btn-muted-cherry .split-btn-icon { color: #b55679; }
-    .btn-muted-cherry .split-btn-label { background-color: #b55679; }
+    .btn-muted-cherry .split-btn-icon { color: #996B23; }
+    .btn-muted-cherry .split-btn-label {
+      background-color: #C48F3A;
+      color: #ffffff !important;
+    }
 
     .btn-muted-cendre {
-      border-color: #3e6d8a;
-      box-shadow: 0 4px 12px rgba(92, 149, 184, 0.25);
+      border-color: #57382A;
+      box-shadow: 0 4px 12px rgba(123, 82, 63, 0.30);
     }
-    .btn-muted-cendre .split-btn-icon { color: #5c95b8; }
-    .btn-muted-cendre .split-btn-label { background-color: #5c95b8; }
+    .btn-muted-cendre .split-btn-icon { color: #7B523F; }
+    .btn-muted-cendre .split-btn-label {
+      background-color: #7B523F;
+      color: #ffffff !important;
+    }
 
     /* Section Header */
     .section-header {
@@ -948,20 +938,6 @@
   </style>
 </head>
 <body>
-  <!-- Subtle Tropical Palm Leaves in Background Corners -->
-  <div class="fixed top-0 left-0 pointer-events-none z-0 opacity-75 hidden sm:block animate-palm-left" aria-hidden="true">
-    <svg width="150" height="150" viewBox="0 0 180 180" fill="none">
-      <path d="M-10 -10 C45 10, 95 45, 145 110 C95 85, 55 70, 5 65 C35 45, 25 20, -10 -10 Z" fill="#576630" />
-      <path d="M-15 15 C30 40, 65 80, 95 145 C55 110, 25 85, -15 75 Z" fill="#6f823f" />
-    </svg>
-  </div>
-  <div class="fixed top-0 right-0 pointer-events-none z-0 opacity-75 hidden sm:block animate-palm-right" aria-hidden="true">
-    <svg width="150" height="150" viewBox="0 0 180 180" fill="none">
-      <path d="M190 -10 C135 10, 85 45, 35 110 C85 85, 125 70, 175 65 C145 45, 155 20, 190 -10 Z" fill="#576630" />
-      <path d="M195 15 C150 40, 115 80, 85 145 C125 110, 155 85, 195 75 Z" fill="#6f823f" />
-    </svg>
-  </div>
-
   <!-- MAIN STOREFRONT CONTAINER -->
   <main id="storefrontContainer" class="storefront-container">
     <!-- Top Cherries Jubilee Plaque ("Welcome!") -->
@@ -1146,11 +1122,11 @@
                 <span class="split-btn-icon"><i class="fa-solid fa-star"></i></span>
                 <span class="split-btn-label">AI Tools</span>
               </button>
-              <button type="button" disabled class="split-btn btn-muted-cherry opacity-80 cursor-not-allowed">
+              <button type="button" disabled class="split-btn btn-muted-cherry cursor-not-allowed">
                 <span class="split-btn-icon"><i class="fa-solid fa-headphones"></i></span>
                 <span class="split-btn-label">Listening (coming soon)</span>
               </button>
-              <button type="button" disabled class="split-btn btn-muted-cendre opacity-80 cursor-not-allowed">
+              <button type="button" disabled class="split-btn btn-muted-cendre cursor-not-allowed">
                 <span class="split-btn-icon"><i class="fa-solid fa-gamepad"></i></span>
                 <span class="split-btn-label">Games (coming soon)</span>
               </button>
