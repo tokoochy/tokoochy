@@ -1788,10 +1788,10 @@
                 const parts = text.split(/[—–-]/);
                 const durationOnly = (parts[0] || '').trim();
                 const priceOnly = (parts.slice(1).join('-') || '').trim();
-                const safeProduct = item.name.replace(/'/g, "\'").replace(/"/g, '&quot;');
-                const safeTitle = title.replace(/'/g, "\'").replace(/"/g, '&quot;');
-                const safeDuration = durationOnly.replace(/'/g, "\'").replace(/"/g, '&quot;');
-                const safePrice = priceOnly.replace(/'/g, "\'").replace(/"/g, '&quot;');
+                const safeProduct = item.name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                const safeTitle = title.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                const safeDuration = durationOnly.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                const safePrice = priceOnly.replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
                 return `
                   <button
@@ -2084,7 +2084,7 @@
         return { valid: false, message: 'Masukkan nomor WhatsApp yang valid (diawali 08 atau 628, 10–13 digit).' };
       }
 
-      if (/^(\d)+$/.test(afterPrefix)) {
+      if (/^(\d)\1+$/.test(afterPrefix)) {
         return { valid: false, message: 'Nomor WhatsApp tidak valid. Jangan gunakan angka yang sama semua.' };
       }
 
@@ -2267,12 +2267,7 @@
         (it, i) => `${i + 1}. ${it.productName} ${it.packageName} ${it.duration} (x${it.qty}) - ${formatRupiah(it.priceNum * it.qty)}`
       );
 
-      const waMsg = `Halo Ochy, aku mau order:
-${lines.join('
-')}
-
-Total: ${totalDisplay}
-Ini bukti transfernya ya:`;
+      const waMsg = `Halo Ochy, aku mau order:\n${lines.join('\n')}\n\nTotal: ${totalDisplay}\nIni bukti transfernya ya:`;
 
       pendingCheckoutData = {
         productName: `${cartItems.length} Aplikasi`,
@@ -2313,24 +2308,14 @@ Ini bukti transfernya ya:`;
           (it, i) =>
             `${i + 1}. ${it.productName} - ${it.packageName} (${it.duration}) x${it.qty} = ${formatRupiah(it.priceNum * it.qty)}`
         )
-        .join('
-');
+        .join('\n');
 
       const text =
-        `🛒 ORDER MASUK — TOKO OCHY
-
-` +
-        `👤 Nama: ${buyerName}
-` +
-        `📱 WA: ${buyerWaRaw} (${waLink})
-
-` +
-        `📦 Pesanan:
-${itemLines}
-
-` +
-        `💰 Total: ${checkoutData.totalPrice}
-` +
+        `🛒 ORDER MASUK — TOKO OCHY\n\n` +
+        `👤 Nama: ${buyerName}\n` +
+        `📱 WA: ${buyerWaRaw} (${waLink})\n\n` +
+        `📦 Pesanan:\n${itemLines}\n\n` +
+        `💰 Total: ${checkoutData.totalPrice}\n` +
         `⏳ Status: Menunggu pembayaran QRIS`;
 
       try {
@@ -2387,10 +2372,7 @@ ${itemLines}
       if (pendingCheckoutData) {
         await sendTelegramNotif(buyerName, buyerWa, pendingCheckoutData);
 
-        const waMsgWithBuyer = `${pendingCheckoutData.waMessage}
-
-Nama: ${buyerName}
-No WA: ${buyerWa}`;
+        const waMsgWithBuyer = `${pendingCheckoutData.waMessage}\n\nNama: ${buyerName}\nNo WA: ${buyerWa}`;
         document.getElementById('qrisProductName').textContent = pendingCheckoutData.productName;
         document.getElementById('qrisPackageName').textContent = pendingCheckoutData.packageName;
         document.getElementById('qrisDuration').textContent = pendingCheckoutData.duration;
