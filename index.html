@@ -794,6 +794,16 @@
       box-shadow: 0 3px 8px rgba(161, 34, 82, 0.25);
     }
 
+    .ecom-chip.active-sub,
+    .ecom-chip.active-sub:hover,
+    .ecom-chip.active-sub:focus,
+    .ecom-chip.active-sub:active {
+      background-color: var(--deathworld-forest);
+      border-color: var(--deathworld-dark);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(87, 102, 48, 0.28);
+    }
+
     .ecom-chip:disabled {
       opacity: 0.45;
       text-decoration: line-through;
@@ -1007,155 +1017,15 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* === MERRY CHRISTMAS SNOW ACCENT === */
-    .snow-container {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 15;
-    }
-
-    .snowflake {
-      position: absolute;
-      top: -12px;
-      color: #f0f8ff;
-      text-shadow: 0 0 6px rgba(145, 193, 232, 0.85), 0 0 2px rgba(255, 255, 255, 0.95);
-      user-select: none;
-      pointer-events: none;
-      will-change: transform, opacity;
-      animation: snowFall linear infinite;
-    }
-
-    .snowflake-dot {
-      border-radius: 999px;
-      background: radial-gradient(circle, #ffffff 35%, rgba(214, 236, 255, 0.85) 100%);
-      box-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 0 10px rgba(145, 193, 232, 0.55);
-    }
-
-    @keyframes snowFall {
-      0% {
-        transform: translate3d(0, -10px, 0) rotate(0deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: var(--flake-opacity, 0.85);
-      }
-      50% {
-        transform: translate3d(var(--flake-sway, 18px), 50vh, 0) rotate(180deg);
-      }
-      90% {
-        opacity: var(--flake-opacity, 0.85);
-      }
-      100% {
-        transform: translate3d(calc(var(--flake-sway, 18px) * -0.5), 105vh, 0) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    /* Subtle Frost Sparkle & Snow Cap Accent on "Welcome!" Plaque */
-    .wooden-sign {
-      position: relative;
-    }
-
-    .sign-snow-cap {
-      position: absolute;
-      top: -9px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 92%;
-      height: 22px;
-      pointer-events: none;
-      z-index: 3;
-      filter: drop-shadow(0 2px 3px rgba(42, 97, 131, 0.22));
-    }
-
-    /* === CHRISTMAS TREE DECORATION === */
-    .storefront-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 430px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: center;
-      transition: max-width 0.28s ease;
-    }
-
-    @media (min-width: 768px) {
-      .storefront-wrapper {
-        max-width: 680px;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .storefront-wrapper {
-        max-width: 780px;
-      }
-    }
-
-    .christmas-tree-deco {
-      position: absolute;
-      right: -18px;
-      bottom: -14px;
-      width: 158px;
-      height: auto;
-      pointer-events: none;
-      z-index: 25;
-      filter: drop-shadow(0 6px 12px rgba(35, 73, 99, 0.18));
-      user-select: none;
-      transition: width 0.25s ease, right 0.25s ease, bottom 0.25s ease;
-    }
-
-    @media (max-width: 420px) {
-      .christmas-tree-deco {
-        width: 138px;
-        right: -14px;
-        bottom: -10px;
-      }
-    }
   </style>
 </head>
 <body>
-  <!-- Subtle Merry Christmas Snowfall Overlay (Non-blocking) -->
-  <div id="snowContainer" class="snow-container" aria-hidden="true"></div>
-
   <!-- MAIN STOREFRONT CONTAINER -->
   <div class="storefront-wrapper">
   <main id="storefrontContainer" class="storefront-container">
     <!-- Top Cherries Jubilee Plaque ("Welcome!") -->
     <header class="top-header-area">
       <div class="wooden-sign">
-        <!-- Soft Organic Asymmetrical Snow Drift Accent -->
-        <svg class="sign-snow-cap" viewBox="0 0 320 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="snowDriftGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
-              <stop offset="68%" stop-color="#f4faff" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#e8f4fc" stop-opacity="0.92" />
-            </linearGradient>
-          </defs>
-          <!-- Main asymmetrical organic snow drift perched along the pill border -->
-          <path
-            d="M22 15.5 C26 11, 36 8.5, 48 9.5 C57 10.2, 62 12.2, 70 11.2 C82 9.6, 90 3.8, 108 3.6 C125 3.4, 134 8.8, 148 8.4 C161 8, 168 2.8, 185 2.5 C203 2.2, 212 7.6, 226 8.5 C238 9.3, 246 5.2, 258 6.2 C269 7.1, 276 11.2, 286 12.2 C292 12.8, 297 14, 298 15.8 C298.8 17.4, 296.5 18.8, 292.5 18.5 C284 17.8, 277 16, 267 16.5 C255 17.1, 249 19.6, 236 18.2 C226 17.1, 218 15.6, 206 16.2 C194 16.8, 185 20.4, 171 19.2 C158 18.1, 148 15.4, 135 16.2 C121 17.1, 113 19.8, 100 18.4 C89 17.2, 81 15.6, 68 16.4 C56 17.1, 47 19.2, 36 18 C28 17.1, 21 17.2, 22 15.5 Z"
-            fill="url(#snowDriftGrad)"
-          />
-          <!-- Soft top highlight ridge for natural fluffy depth -->
-          <path
-            d="M84 9.2 C94 4.8, 112 4.2, 126 7.8 C114 6.2, 98 6.2, 84 9.2 Z"
-            fill="#ffffff"
-            fill-opacity="0.85"
-          />
-          <path
-            d="M164 7.6 C174 3.4, 193 3, 208 6.8 C194 5.2, 177 5.2, 164 7.6 Z"
-            fill="#ffffff"
-            fill-opacity="0.85"
-          />
-          <!-- Tiny delicate settled snow specks near the edges -->
-          <ellipse cx="14" cy="17.2" rx="4.2" ry="2.2" fill="url(#snowDriftGrad)" opacity="0.88" />
-          <ellipse cx="305" cy="17.4" rx="3.8" ry="2" fill="url(#snowDriftGrad)" opacity="0.86" />
-        </svg>
         <div class="wooden-sign-inner">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="#FAF8F3" aria-hidden="true">
             <circle cx="12" cy="5.5" r="3.8" />
@@ -1195,10 +1065,11 @@
           <div id="profileBannerSection" class="profile-banner">
             <div class="profile-header-banner">
               <img
-                src="banner.JPEG"
+                src="Banner.PNG"
+                data-attempt="0"
                 alt="Header Banner Toko Ochy"
                 class="w-full h-full object-cover"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                onerror="tryNextExt(this, 'Banner', ['.png', '.JPG', '.jpg', '.JPEG', '.jpeg'])"
               />
               <div class="w-full h-full flex-col items-center justify-center text-[#7a725a]" style="display:none;">
                 <i class="fa-regular fa-image text-2xl mb-1 text-[#397EA7] opacity-75"></i>
@@ -1211,9 +1082,10 @@
                 <div class="avatar-inner">
                   <img
                     src="image_481a2e.PNG"
+                    data-attempt="0"
                     alt="Profil Toko Ochy"
                     class="w-full h-full object-contain"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    onerror="tryNextExt(this, 'image_481a2e', ['.png', '.JPG', '.jpg', '.JPEG', '.jpeg'])"
                   />
                   <div class="w-full h-full flex-col items-center justify-center text-[#397EA7]" style="display:none;">
                     <i class="fa-solid fa-store text-2xl opacity-75"></i>
@@ -1256,10 +1128,11 @@
           <div id="tab-information" class="tab-panel hidden px-4 pb-3 pt-0 space-y-2.5">
             <div class="profile-header-banner">
               <img
-                src="banner.JPEG"
+                src="Banner.PNG"
+                data-attempt="0"
                 alt="Header Banner Toko Ochy"
                 class="w-full h-full object-cover"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                onerror="tryNextExt(this, 'Banner', ['.png', '.JPG', '.jpg', '.JPEG', '.jpeg'])"
               />
               <div class="w-full h-full flex-col items-center justify-center text-[#7a725a]" style="display:none;">
                 <i class="fa-regular fa-image text-2xl mb-1 text-[#397EA7] opacity-75"></i>
@@ -1310,10 +1183,11 @@
           <div id="tab-pricelist" class="tab-panel hidden px-4 pb-4 pt-0">
             <div class="profile-header-banner mb-4">
               <img
-                src="banner.JPEG"
+                src="Banner.PNG"
+                data-attempt="0"
                 alt="Header Banner Toko Ochy"
                 class="w-full h-full object-cover"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                onerror="tryNextExt(this, 'Banner', ['.png', '.JPG', '.jpg', '.JPEG', '.jpeg'])"
               />
               <div class="w-full h-full flex-col items-center justify-center text-[#7a725a]" style="display:none;">
                 <i class="fa-regular fa-image text-2xl mb-1 text-[#397EA7] opacity-75"></i>
@@ -1335,9 +1209,9 @@
                 <span class="split-btn-icon"><i class="fa-solid fa-star"></i></span>
                 <span class="split-btn-label">AI Tools</span>
               </button>
-              <button type="button" disabled class="split-btn btn-muted-cherry cursor-not-allowed">
+              <button type="button" onclick="openPricelistCategory('listening')" class="split-btn btn-cherry">
                 <span class="split-btn-icon"><i class="fa-solid fa-headphones"></i></span>
-                <span class="split-btn-label">Listening (coming soon)</span>
+                <span class="split-btn-label">Listening</span>
               </button>
               <button type="button" disabled class="split-btn btn-muted-cendre cursor-not-allowed">
                 <span class="split-btn-icon"><i class="fa-solid fa-gamepad"></i></span>
@@ -1404,13 +1278,6 @@
       &copy; 2026 Toko Ochy
     </footer>
   </main>
-    <!-- Dekorasi Pohon Natal -->
-    <img
-      src="pohon-natal.PNG"
-      alt="Pohon Natal Toko Ochy"
-      class="christmas-tree-deco"
-      onerror="this.style.display='none';"
-    />
   </div>
 
   <!-- ITEM ACTION MODAL -->
@@ -1629,87 +1496,101 @@
         {
           name: 'NETFLIX',
           sections: [
-            { title: 'Sharing 1P1U', items: ['1 hari — 5.000', '2 hari — 8.000', '3 hari — 10.000', '5 hari — 13.000', '7 hari — 17.000', '14 hari — 25.000', '1 bulan — 40.000', '2 bulan — 75.000', '3 bulan — 105.000'] },
-            { title: 'Sharing 1P2U', items: ['1 hari — 4.000', '2 hari — 6.000', '3 hari — 8.000', '5 hari — 11.000', '7 hari — 13.000', '14 hari — 23.000', '1 bulan — 28.000', '2 bulan — 46.000', '3 bulan — 67.000'] },
-            { title: 'Semi Private', items: ['1 bulan — 49.000', '2 bulan — 81.000', '3 bulan — 130.000'] },
-            { title: 'Single Screen', items: ['1 bulan — 55.000', '2 bulan — 100.000'] },
-            { title: 'Private', items: ['1 bulan — 170.000'] }
+            { title: 'Sharing 1P1U', group: 'Sharing', sub: '1P1U', items: ['1 hari — 5.000', '2 hari — 8.000', '3 hari — 10.000', '5 hari — 13.000', '7 hari — 17.000', '14 hari — 25.000', '1 bulan — 40.000', '2 bulan — 75.000', '3 bulan — 105.000'] },
+            { title: 'Sharing 1P2U', group: 'Sharing', sub: '1P2U', items: ['1 hari — 4.000', '2 hari — 6.000', '3 hari — 8.000', '5 hari — 11.000', '7 hari — 13.000', '14 hari — 23.000', '1 bulan — 28.000', '2 bulan — 46.000', '3 bulan — 67.000'] },
+            { title: 'Semi Private', group: 'Semi Private', sub: null, items: ['1 bulan — 49.000', '2 bulan — 81.000', '3 bulan — 130.000'] },
+            { title: 'Single Screen', group: 'Single Screen', sub: null, items: ['1 bulan — 55.000', '2 bulan — 100.000'] },
+            { title: 'Private', group: 'Private', sub: null, items: ['1 bulan — 170.000'] }
           ]
         },
         {
           name: 'DISNEY+',
           sections: [
-            { title: 'Sharing Premium 6U', items: ['1 hari — 5.000', '2 hari — 8.000', '3 hari — 10.000', '5 hari — 14.000', '7 hari — 16.000', '14 hari — 22.000', '1 bulan — 30.000'] },
-            { title: 'Sharing Premium 3U', items: ['1 hari — 7.000', '3 hari — 16.000', '5 hari — 20.000', '7 hari — 24.000', '1 bulan — 45.000'] },
-            { title: 'Private Basic', items: ['1 bulan — 80.000'] },
-            { title: 'Private Premium', items: ['1 bulan — 150.000'] }
+            { title: 'Sharing Premium 6U', group: 'Sharing', sub: 'Premium 6U', items: ['1 hari — 5.000', '2 hari — 8.000', '3 hari — 10.000', '5 hari — 14.000', '7 hari — 16.000', '14 hari — 22.000', '1 bulan — 30.000'] },
+            { title: 'Sharing Premium 3U', group: 'Sharing', sub: 'Premium 3U', items: ['1 hari — 7.000', '3 hari — 16.000', '5 hari — 20.000', '7 hari — 24.000', '1 bulan — 45.000'] },
+            { title: 'Private Basic', group: 'Private', sub: 'Basic', items: ['1 bulan — 80.000'] },
+            { title: 'Private Premium', group: 'Private', sub: 'Premium', items: ['1 bulan — 150.000'] }
           ]
         },
         {
           name: 'WETV',
           sections: [
             { title: 'Biasa', items: ['1 hari — 3.000', '3 hari — 5.000', '7 hari — 8.000', '1 bulan — 12.000', '3 bulan — 25.000', '1 tahun — 50.000'] },
-            { title: 'Antilimit 3U', items: ['1 hari — 4.000', '3 hari — 7.000', '7 hari — 12.000', '1 bulan — 20.000'] },
+            { title: 'Antilimit 3U', items: ['1 hari — 4.000', '3 hari — 7.000', '7 hari — 12.000', '1 bulan — 20.000', '3 bulan — 50.000'] },
             { title: 'Private', items: ['1 bulan — 37.000'] }
           ]
         },
         {
           name: 'VIU',
           sections: [
-            { title: 'Premium', items: ['1 hari — 2.000', '3 hari — 3.000', '7 hari — 5.000', '1 bulan — 8.000', '2 bulan — 12.000', '3 bulan — 14.000', '6 bulan — 20.000', '1 tahun — 25.000'] },
-            { title: 'Premium+', items: ['1 hari — 3.000', '3 hari — 4.000', '7 hari — 5.000', '1 bulan — 7.000', '2 bulan — 8.000', '3 bulan — 10.000', '6 bulan — 15.000', '1 tahun — 20.000'] },
-            { title: 'Premium+ 5U', items: ['1 bulan — 15.000'] }
+            { title: 'Sharing Basic', items: ['1 hari — 2.000', '3 hari — 3.000', '7 hari — 5.000', '1 bulan — 8.000', '2 bulan — 12.000', '3 bulan — 14.000', '6 bulan — 20.000', '1 tahun — 25.000'] },
+            { title: 'Sharing Antilimit', items: ['1 hari — 3.000', '3 hari — 4.000', '7 hari — 6.000', '1 bulan — 10.000', '2 bulan — 14.000', '3 bulan — 16.000', '6 bulan — 22.000', '1 tahun — 27.000'] },
+            { title: 'Sharing Premium+ 5U', items: ['1 bulan — 20.000'] }
           ]
         },
         {
           name: 'YOUTUBE',
+          note: 'Kalo mau pake acc seller +7k ya (kecuali Mix Plan gabisa pake acc seller).',
           sections: [
             { title: 'Famplan renew', items: ['1 bulan — 8.000', '2 bulan — 15.000', '3 bulan — 22.000'] },
             { title: 'Indplan renew', items: ['3 bulan — 30.000'] },
             { title: 'Indplan no renew', items: ['1 bulan — 20.000', '2 bulan — 38.000', '3 bulan — 55.000'] },
-            { title: 'Mix Plan', items: ['2 bulan — 30.000', '3 bulan — 45.000', '5 bulan — 55.000', 'Acc seller — +2.000'] }
+            { title: 'Mix Plan', items: ['2 bulan — 30.000', '3 bulan — 45.000', '5 bulan — 55.000'] }
           ]
         },
         {
           name: 'PRIME VIDEO',
           sections: [
-            { title: 'Sharing 4U', items: ['1 hari — 3.000', '3 hari — 4.000', '7 hari — 8.000', '1 bulan — 14.000', '2 bulan — 25.000'] },
-            { title: 'Sharing 3U', items: ['1 hari — 4.000', '3 hari — 7.000', '7 hari — 10.000', '1 bulan — 17.000'] },
-            { title: 'Private', items: ['1 bulan — 30.000'] }
+            { title: 'Sharing 4U', group: 'Sharing', sub: '4U', items: ['1 hari — 3.000', '3 hari — 4.000', '7 hari — 8.000', '1 bulan — 14.000', '2 bulan — 25.000'] },
+            { title: 'Sharing 3U', group: 'Sharing', sub: '3U', items: ['1 hari — 4.000', '3 hari — 7.000', '7 hari — 10.000', '1 bulan — 17.000'] },
+            { title: 'Private', group: 'Private', sub: null, items: ['1 bulan — 30.000'] }
           ]
         },
         {
           name: 'IQIYI',
           sections: [
-            { title: 'Sharing Standard', items: ['1 hari — 3.000', '3 hari — 4.000', '5 hari — 5.000', '7 hari — 6.000', '1 bulan — 10.000', '2 bulan — 13.000', '3 bulan — 16.000', '1 tahun — 25.000'] },
-            { title: 'Sharing Premium', items: ['1 hari — 4.000', '3 hari — 5.000', '7 hari — 8.000', '1 bulan — 15.000', '3 bulan — 20.000', '1 tahun — 30.000'] },
-            { title: 'Private Standard', items: ['1 bulan — 30.000'] },
-            { title: 'Private Premium', items: ['1 bulan — 33.000'] }
+            { title: 'Sharing Standard', group: 'Sharing', sub: 'Standard', items: ['1 hari — 3.000', '3 hari — 4.000', '5 hari — 5.000', '7 hari — 6.000', '1 bulan — 10.000', '2 bulan — 13.000', '3 bulan — 16.000', '1 tahun — 25.000'] },
+            { title: 'Sharing Premium', group: 'Sharing', sub: 'Premium', items: ['1 hari — 4.000', '3 hari — 5.000', '7 hari — 8.000', '1 bulan — 15.000', '3 bulan — 20.000', '1 tahun — 30.000'] },
+            { title: 'Private Standard', group: 'Private', sub: 'Standard', items: ['1 bulan — 30.000'] },
+            { title: 'Private Premium', group: 'Private', sub: 'Premium', items: ['1 bulan — 33.000'] }
           ]
         },
         {
           name: 'VIDIO PLATINUM',
           sections: [
-            { title: 'Sharing 2U Mobile Only', items: ['3 hari — 11.000', '7 hari — 15.000', '1 bulan — 26.000', '2 bulan — 48.000', '3 bulan — 69.000'] },
-            { title: 'Sharing 2U TV Only', items: ['7 hari — 11.000', '1 bulan — 15.000'] },
-            { title: 'Sharing 2U All Device', items: ['3 hari — 15.000', '7 hari — 18.000', '1 bulan — 28.000', '2 bulan — 52.000', '3 bulan — 75.000'] },
-            { title: 'Private Mobile Only', items: ['1 bulan — 35.000'] },
-            { title: 'Private TV Only', items: ['1 bulan — 17.000'] },
-            {
-              title: 'Private All Device',
-              items: [
-                '1 hari — 10.000',
-                '3 hari — 18.000',
-                '7 hari — 22.000',
-                '1 bulan — 45.000'
-              ]
-            }
+            { title: 'Sharing 2U Mobile Only', group: 'Sharing 2U', sub: 'Mobile Only', items: ['1 hari — 5.000', '3 hari — 11.000', '7 hari — 15.000', '1 bulan — 26.000', '2 bulan — 48.000', '3 bulan — 69.000'] },
+            { title: 'Sharing 2U TV Only', group: 'Sharing 2U', sub: 'TV Only', items: ['7 hari — 11.000', '1 bulan — 15.000'] },
+            { title: 'Sharing 2U All Device', group: 'Sharing 2U', sub: 'All Device', items: ['1 hari — 8.000', '3 hari — 15.000', '7 hari — 18.000', '1 bulan — 28.000', '2 bulan — 52.000', '3 bulan — 75.000'] },
+            { title: 'Private Mobile Only', group: 'Private', sub: 'Mobile Only', items: ['1 hari — 7.000', '3 hari — 15.000', '7 hari — 23.000', '1 bulan — 35.000'] },
+            { title: 'Private TV Only', group: 'Private', sub: 'TV Only', items: ['1 bulan — 17.000'] },
+            { title: 'Private All Device', group: 'Private', sub: 'All Device', items: ['1 hari — 10.000', '3 hari — 18.000', '7 hari — 22.000', '1 bulan — 45.000'] }
           ]
         },
         {
           name: 'DRAMA BOX',
           sections: [
-            { title: 'Sharing', items: ['1 bulan — 18.000'] }
+            { title: 'Sharing Android', group: 'Sharing', sub: 'Android', items: ['1 bulan — 20.000'] },
+            { title: 'Sharing iOS', group: 'Sharing', sub: 'iOS', items: ['1 bulan — 20.000'] }
+          ]
+        },
+        {
+          name: 'LOKLOK',
+          sections: [
+            { title: 'Sharing Basic', group: 'Sharing', sub: 'Basic', items: ['1 hari — 5.000', '3 hari — 8.000', '7 hari — 15.000', '1 bulan — 23.000'] },
+            { title: 'Sharing Standard', group: 'Sharing', sub: 'Standard', items: ['7 hari — 12.000', '1 bulan — 30.000'] },
+            { title: 'Private Basic', group: 'Private', sub: 'Basic', items: ['1 bulan — 55.000'] },
+            { title: 'Private Standard', group: 'Private', sub: 'Standard', items: ['1 bulan — 75.000'] }
+          ]
+        },
+        {
+          name: 'HBO MAX',
+          sections: [
+            { title: 'Sharing Standard 8u', group: 'Sharing', tier: 'Standard', sub: '8u', items: ['1 hari — 4.000', '3 hari — 6.000', '7 hari — 10.000', '1 bulan — 15.000'] },
+            { title: 'Sharing Standard 4u', group: 'Sharing', tier: 'Standard', sub: '4u', items: ['1 bulan — 20.000'] },
+            { title: 'Sharing Ultimate 6u', group: 'Sharing', tier: 'Ultimate', sub: '6u', items: ['1 hari — 6.000', '3 hari — 10.000', '7 hari — 15.000', '1 bulan — 25.000'] },
+            { title: 'Sharing Ultimate 8u', group: 'Sharing', tier: 'Ultimate', sub: '8u', items: ['7 hari — 10.000', '1 bulan — 15.000'] },
+            { title: 'Private Standard', group: 'Private', tier: 'Standard', sub: null, items: ['1 bulan — 70.000'] },
+            { title: 'Private Ultimate', group: 'Private', tier: 'Ultimate', sub: null, items: ['1 bulan — 100.000'] }
           ]
         }
       ],
@@ -1717,16 +1598,16 @@
         {
           name: 'CAPCUT',
           sections: [
-            { title: 'Sharing 3U', items: ['1 hari — 6.000', '3 hari — 8.000', '5 hari — 10.000', '7 hari — 13.000', '1 bulan — 18.000'] },
-            { title: 'Sharing 2U', items: ['1 hari — 8.000', '3 hari — 10.000', '5 hari — 12.000', '7 hari — 15.000', '1 bulan — 25.000'] },
-            { title: 'Private', items: ['1 hari — 10.000', '3 hari — 15.000', '7 hari — 18.000', '1 bulan — 45.000'] }
+            { title: 'Sharing 3U Pro', group: 'Sharing', tier: 'Pro', sub: '3U', items: ['1 hari — 6.000', '3 hari — 8.000', '5 hari — 10.000', '7 hari — 13.000', '1 bulan — 18.000'] },
+            { title: 'Sharing 2U Pro', group: 'Sharing', tier: 'Pro', sub: '2U', items: ['1 hari — 8.000', '3 hari — 10.000', '5 hari — 12.000', '7 hari — 15.000', '1 bulan — 25.000'] },
+            { title: 'Private Pro', group: 'Private', tier: 'Pro', sub: null, items: ['1 hari — 10.000', '3 hari — 15.000', '7 hari — 18.000', '1 bulan — 45.000'] }
           ]
         },
         {
           name: 'CANVA',
           sections: [
-            { title: 'Member', items: ['1 hari — 2.000', '3 hari — 5.000', '7 hari — 8.000', '1 bulan — 10.000', '2 bulan — 11.000', '3 bulan — 12.000', '4 bulan — 13.000', '5 bulan — 14.000', '6 bulan — 15.000', '1 tahun — 18.000', 'Lifetime — 24.000'] },
-            { title: 'Designer', items: ['+2.000'] }
+            { title: 'Member', group: 'Member', sub: null, items: ['1 hari — 2.000', '3 hari — 5.000', '7 hari — 8.000', '1 bulan — 10.000', '2 bulan — 11.000', '3 bulan — 12.000', '4 bulan — 13.000', '5 bulan — 14.000', '6 bulan — 15.000', '1 tahun — 18.000', 'Lifetime — 24.000'] },
+            { title: 'Designer', group: 'Designer', sub: null, items: ['1 hari — 4.000', '3 hari — 7.000', '7 hari — 10.000', '1 bulan — 12.000', '2 bulan — 13.000', '3 bulan — 14.000', '4 bulan — 15.000', '5 bulan — 16.000', '6 bulan — 17.000', '1 tahun — 20.000', 'Lifetime — 26.000'] }
           ]
         },
         {
@@ -1766,13 +1647,31 @@
         {
           name: 'DAZZ CAM',
           sections: [
-            { title: 'Sharing', items: ['Lifetime — 17.000'] }
+            { title: 'Sharing', items: ['Lifetime garansi 6 bulan — 17.000', 'Lifetime garansi 12 bulan — 22.000'] }
           ]
         },
         {
           name: 'Ibis Paint X',
           sections: [
-            { title: 'Sharing', items: ['1 tahun — 17.000'] }
+            { title: 'Sharing Android', group: 'Sharing', sub: 'Android', items: ['1 tahun — 17.000'] },
+            { title: 'Sharing iOS', group: 'Sharing', sub: 'iOS', items: ['1 tahun — 17.000'] }
+          ]
+        }
+      ],
+      listening: [
+        {
+          name: 'SPOTIFY',
+          sections: [
+            { title: 'Famplan', group: 'Famplan', sub: null, items: ['7 hari — 10.000', '1 bulan — 25.000', '2 bulan — 45.000', '3 bulan — 55.000'] },
+            { title: 'Indplan Garansi', group: 'Indplan', sub: 'Garansi', items: ['1 bulan — 30.000', '2 bulan — 50.000', '3 bulan — 60.000', '6 bulan — 80.000'] },
+            { title: 'Indplan No Garansi', group: 'Indplan', sub: 'No Garansi', items: ['1 bulan — 20.000', '3 bulan — 35.000'] }
+          ]
+        },
+        {
+          name: 'APPLE MUSIC',
+          sections: [
+            { title: 'Famplan', group: 'Famplan', sub: null, items: ['1 bulan — 12.000', '2 bulan — 20.000', '3 bulan — 30.000'] },
+            { title: 'Indplan', group: 'Indplan', sub: null, items: ['1 bulan — 17.000', '3 bulan — 35.000'] }
           ]
         }
       ],
@@ -1787,11 +1686,11 @@
         {
           name: 'CHATGPT',
           sections: [
-            { title: 'Sharing Plus 8u', items: ['1 hari — 7.000', '3 hari — 10.000', '7 hari — 15.000', '1 bulan — 40.000'] },
-            { title: 'Sharing Plus 5u', items: ['1 hari — 10.000', '3 hari — 16.000', '7 hari — 27.000', '1 bulan — 50.000'] },
-            { title: 'Private Plus', items: ['1 bulan — 160.000'] },
-            { title: 'Sharing GO', items: ['1 hari — 5.000', '3 hari — 8.000', '7 hari — 10.000', '1 bulan — 25.000'] },
-            { title: 'Private GO', items: ['7 hari — 32.000', '1 bulan — 60.000'] }
+            { title: 'Sharing Plus 8u', group: 'Sharing', tier: 'Plus', sub: '8u', items: ['1 hari — 7.000', '3 hari — 10.000', '7 hari — 15.000', '1 bulan — 40.000'] },
+            { title: 'Sharing Plus 5u', group: 'Sharing', tier: 'Plus', sub: '5u', items: ['1 hari — 10.000', '3 hari — 16.000', '7 hari — 27.000', '1 bulan — 50.000'] },
+            { title: 'Private Plus', group: 'Private', tier: 'Plus', sub: null, items: ['1 bulan — 160.000'] },
+            { title: 'Sharing Go', group: 'Sharing', tier: 'Go', sub: null, items: ['1 hari — 5.000', '3 hari — 8.000', '7 hari — 10.000', '1 bulan — 25.000'] },
+            { title: 'Private Go', group: 'Private', tier: 'Go', sub: null, items: ['7 hari — 32.000', '1 bulan — 60.000'] }
           ]
         },
         {
@@ -1804,9 +1703,9 @@
         {
           name: 'CLAUDE',
           sections: [
-            { title: 'Sharing 5u', items: ['1 hari — 32.000', '3 hari — 42.000', '7 hari — 65.000', '1 bulan — 105.000'] },
-            { title: 'Sharing 3u', items: ['1 hari — 40.000', '3 hari — 55.000', '7 hari — 80.000', '1 bulan — 170.000'] },
-            { title: 'Private', items: ['1 hari — 60.000', '3 hari — 105.000', '7 hari — 170.000'] }
+            { title: 'Sharing 5u', group: 'Sharing', sub: '5u', items: ['1 hari — 32.000', '3 hari — 42.000', '7 hari — 65.000', '1 bulan — 105.000'] },
+            { title: 'Sharing 3u', group: 'Sharing', sub: '3u', items: ['1 hari — 40.000', '3 hari — 55.000', '7 hari — 80.000', '1 bulan — 170.000'] },
+            { title: 'Private', group: 'Private', sub: null, items: ['1 hari — 60.000', '3 hari — 105.000', '7 hari — 170.000'] }
           ]
         },
         {
@@ -1846,6 +1745,7 @@
       const labelMap = {
         streaming: { title: 'Streaming', badge: 'S' },
         editing: { title: 'Editing', badge: 'E' },
+        listening: { title: 'Listening', badge: 'L' },
         other: { title: 'AI Tools', badge: 'A' }
       };
       document.getElementById('detailCategoryTitle').textContent = labelMap[category].title;
@@ -1919,14 +1819,30 @@
 
     function selectEcomSection(secIdx) {
       if (!ecomState.item) return;
+      const prevSec = (ecomState.item.sections || [])[ecomState.sectionIdx];
+      const prevPlanRaw = prevSec && Array.isArray(prevSec.items) ? prevSec.items[ecomState.planIdx] : null;
+      const prevDuration = prevPlanRaw ? parsePlanEntry(prevPlanRaw).duration.toLowerCase() : null;
+
       ecomState.sectionIdx = secIdx;
       const sec = (ecomState.item.sections || [])[secIdx];
-      let firstAvail = 0;
+      let nextPlanIdx = 0;
+
       if (sec && Array.isArray(sec.items)) {
-        const foundIdx = sec.items.findIndex((p) => !(typeof p === 'object' && p !== null && p.soldOut));
-        if (foundIdx !== -1) firstAvail = foundIdx;
+        let sameDurIdx = -1;
+        if (prevDuration) {
+          sameDurIdx = sec.items.findIndex((p) => {
+            const parsed = parsePlanEntry(p);
+            return !parsed.isSoldOut && parsed.duration.toLowerCase() === prevDuration;
+          });
+        }
+        if (sameDurIdx !== -1) {
+          nextPlanIdx = sameDurIdx;
+        } else {
+          const foundIdx = sec.items.findIndex((p) => !(typeof p === 'object' && p !== null && p.soldOut));
+          if (foundIdx !== -1) nextPlanIdx = foundIdx;
+        }
       }
-      ecomState.planIdx = firstAvail;
+      ecomState.planIdx = nextPlanIdx;
       renderEcomProductView();
     }
 
@@ -1966,6 +1882,27 @@
       buyNowFromAction();
     }
 
+    function selectEcomGroup(groupVal) {
+      if (!ecomState.item) return;
+      const sections = ecomState.item.sections || [];
+      const idx = sections.findIndex((s) => s.group === groupVal);
+      if (idx !== -1) selectEcomSection(idx);
+    }
+
+    function selectEcomTier(groupVal, tierVal) {
+      if (!ecomState.item) return;
+      const sections = ecomState.item.sections || [];
+      const idx = sections.findIndex((s) => s.group === groupVal && s.tier === tierVal);
+      if (idx !== -1) selectEcomSection(idx);
+    }
+
+    function selectEcomSub(groupVal, tierVal, subVal) {
+      if (!ecomState.item) return;
+      const sections = ecomState.item.sections || [];
+      const idx = sections.findIndex((s) => s.group === groupVal && (tierVal ? s.tier === tierVal : true) && s.sub === subVal);
+      if (idx !== -1) selectEcomSection(idx);
+    }
+
     function renderEcomProductView() {
       const container = document.getElementById('productSectionsContainer');
       const item = ecomState.item;
@@ -1981,12 +1918,56 @@
         ? formatRupiah(activePlan.priceNum)
         : (activePlan.priceStr ? (activePlan.priceStr.toLowerCase().startsWith('rp') || activePlan.priceStr.startsWith('+') ? activePlan.priceStr : 'Rp' + activePlan.priceStr) : 'Tanyakan admin');
 
-      const pkgChipsHTML = sections
-        .map((sec, idx) => {
-          const isActive = idx === ecomState.sectionIdx;
-          return `<button type="button" class="ecom-chip ${isActive ? 'active-pkg' : ''}" onclick="selectEcomSection(${idx})">${sec.title}</button>`;
-        })
-        .join('');
+      const hasGroups = sections.some((s) => s.group);
+      let selectorHTML = '';
+
+      if (hasGroups) {
+        const groups = [...new Set(sections.map((s) => s.group).filter(Boolean))];
+        const curGroup = activeSec.group || groups[0];
+        const groupChips = groups.map((g) => {
+          const isAct = g === curGroup;
+          const safeG = g.replace(/'/g, "\'");
+          return `<button type="button" class="ecom-chip ${isAct ? 'active-pkg' : ''}" onclick="selectEcomGroup('${safeG}')">${g}</button>`;
+        }).join('');
+        selectorHTML += `<div><div class="ecom-label"><i class="fa-solid fa-layer-group text-[#397EA7]"></i> Tipe Akun</div><div class="ecom-chips-wrap">${groupChips}</div></div>`;
+
+        const inGroup = sections.filter((s) => s.group === curGroup);
+        const tiers = [...new Set(inGroup.map((s) => s.tier).filter(Boolean))];
+        let curTier = null;
+        if (tiers.length > 0) {
+          curTier = activeSec.tier || tiers[0];
+          const tierChips = tiers.map((t) => {
+            const isAct = t === curTier;
+            const safeG = curGroup.replace(/'/g, "\'");
+            const safeT = t.replace(/'/g, "\'");
+            return `<button type="button" class="ecom-chip ${isAct ? 'active-pkg' : ''}" onclick="selectEcomTier('${safeG}', '${safeT}')">${t}</button>`;
+          }).join('');
+          selectorHTML += `<div><div class="ecom-label"><i class="fa-solid fa-tags text-[#397EA7]"></i> Paket</div><div class="ecom-chips-wrap">${tierChips}</div></div>`;
+        }
+
+        const inTier = curTier ? inGroup.filter((s) => s.tier === curTier) : inGroup;
+        const subs = [...new Set(inTier.map((s) => s.sub).filter(Boolean))];
+        if (subs.length > 0) {
+          const curSub = activeSec.sub || subs[0];
+          const subLabel = subs.every((x) => /^\d+[uU]$/.test(x) || x.includes('P')) ? 'Kapasitas' : 'Varian';
+          const subChips = subs.map((sb) => {
+            const isAct = sb === curSub;
+            const safeG = curGroup.replace(/'/g, "\'");
+            const safeT = curTier ? curTier.replace(/'/g, "\'") : '';
+            const safeSb = sb.replace(/'/g, "\'");
+            return `<button type="button" class="ecom-chip ${isAct ? 'active-sub' : ''}" onclick="selectEcomSub('${safeG}', '${safeT}', '${safeSb}')">${sb}</button>`;
+          }).join('');
+          selectorHTML += `<div><div class="ecom-label"><i class="fa-solid fa-sliders text-[#576630]"></i> ${subLabel}</div><div class="ecom-chips-wrap">${subChips}</div></div>`;
+        }
+      } else {
+        const pkgChipsHTML = sections
+          .map((sec, idx) => {
+            const isActive = idx === ecomState.sectionIdx;
+            return `<button type="button" class="ecom-chip ${isActive ? 'active-pkg' : ''}" onclick="selectEcomSection(${idx})">${sec.title}</button>`;
+          })
+          .join('');
+        selectorHTML += `<div><div class="ecom-label"><i class="fa-solid fa-layer-group text-[#397EA7]"></i> Pilih Paket</div><div class="ecom-chips-wrap">${pkgChipsHTML}</div></div>`;
+      }
 
       const durChipsHTML = plans
         .map((plan, idx) => {
@@ -1996,17 +1977,20 @@
         })
         .join('');
 
+      const noteHTML = item.note
+        ? `<div class="text-[11px] font-semibold text-[#576630] bg-[#edf2e8] border border-[#9eb092] rounded-lg px-2.5 py-1.5 leading-snug">*${item.note}</div>`
+        : '';
+
       container.innerHTML = `
-        <div class="cream-text-box text-left space-y-3.5 p-3.5">
-          <div>
-            <div class="ecom-label"><i class="fa-solid fa-layer-group text-[#397EA7]"></i> Pilih Paket</div>
-            <div class="ecom-chips-wrap">${pkgChipsHTML}</div>
-          </div>
+        <div class="cream-text-box text-left space-y-3 p-3.5">
+          ${selectorHTML}
 
           <div>
             <div class="ecom-label"><i class="fa-regular fa-clock text-[#A12252]"></i> Pilih Durasi</div>
             <div class="ecom-chips-wrap">${durChipsHTML}</div>
           </div>
+
+          ${noteHTML}
 
           <div class="ecom-price-display">
             <div class="min-w-0">
@@ -2041,6 +2025,8 @@
       'vidio platinum': ['Vidio.JPG', 'vidio.jpg'],
       'drama box': ['dramabox.PNG'],
       'dramabox': ['dramabox.PNG'],
+      'loklok': ['loklok.JPG', 'Loklok.JPG', 'loklok.PNG', 'loklok.jpg'],
+      'hbo max': ['hbomax.JPG', 'HBO Max.JPG', 'hbomax.PNG', 'hbomax.jpg'],
       'capcut': ['Capcut.JPG', 'capcut.jpg'],
       'canva': ['Canva.JPG', 'canva.jpg'],
       'vsco': ['Vsco.JPG', 'VSCO.JPG', 'vsco.jpg'],
@@ -2055,7 +2041,9 @@
       'chatgpt': ['Chat GPT.JPG', 'ChatGPT.JPG', 'chatgpt.jpg'],
       'grammarly': ['Grammarly.JPG', 'grammarly.jpg'],
       'claude': ['Claude.JPG', 'claude.jpg'],
-      'gemini': ['Gemini.JPG', 'gemini.jpg']
+      'gemini': ['Gemini.JPG', 'gemini.jpg'],
+      'spotify': ['Spotify.JPG', 'spotify.jpg', 'Spotify.PNG', 'spotify.png'],
+      'apple music': ['AppleMusic.JPG', 'Apple Music.JPG', 'applemusic.jpg', 'AppleMusic.PNG', 'applemusic.png']
     };
 
     // Simpan cache gambar yang sudah berhasil ketemu agar tidak mencoba ulang saat pindah tab
@@ -2623,43 +2611,6 @@ No WA: ${buyerWa}`;
       }
     }
 
-    // === MERRY CHRISTMAS SNOWFALL GENERATOR ===
-    (function initChristmasSnow() {
-      const container = document.getElementById('snowContainer');
-      if (!container) return;
-
-      const flakeCount = 28;
-      const symbols = ['❄', '•', '•', '✦'];
-
-      for (let i = 0; i < flakeCount; i++) {
-        const flake = document.createElement('span');
-        const isDot = Math.random() > 0.42;
-
-        const left = (Math.random() * 100).toFixed(2);
-        const duration = (8 + Math.random() * 10).toFixed(2);
-        const delay = (-Math.random() * 12).toFixed(2);
-        const sway = ((Math.random() - 0.5) * 44).toFixed(1);
-        const opacity = (0.45 + Math.random() * 0.45).toFixed(2);
-
-        flake.className = isDot ? 'snowflake snowflake-dot' : 'snowflake';
-        flake.style.left = left + '%';
-        flake.style.animationDuration = duration + 's';
-        flake.style.animationDelay = delay + 's';
-        flake.style.setProperty('--flake-sway', sway + 'px');
-        flake.style.setProperty('--flake-opacity', opacity);
-
-        if (isDot) {
-          const size = (4 + Math.random() * 5).toFixed(1);
-          flake.style.width = size + 'px';
-          flake.style.height = size + 'px';
-        } else {
-          flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-          flake.style.fontSize = (9 + Math.random() * 7).toFixed(1) + 'px';
-        }
-
-        container.appendChild(flake);
-      }
-    })();
   </script>
 </body>
 </html>
