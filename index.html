@@ -56,12 +56,11 @@
       touch-action: manipulation;
     }
 
-    /* Terapkan Fredoka ke teks saja, JANGAN ke ikon */
     body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, a, span, li, label, div {
       font-family: 'Fredoka', sans-serif;
     }
 
-    /* Lindungi semua icon font (Font Awesome, Material, dll.) */
+    /* Protect icon fonts */
     i,
     [class*="fa-"],
     .fa, .fas, .far, .fab, .fal, .fad,
@@ -211,7 +210,7 @@
       flex-direction: column;
     }
 
-    /* Natural-width Pill Navigation Bar */
+    /* Navigation Bar */
     .symmetrical-tab-bar {
       width: 100%;
       background-color: var(--cream-bg);
@@ -787,10 +786,31 @@
       box-shadow: 0 3px 8px rgba(87, 102, 48, 0.28);
     }
 
+    .ecom-chip.active-renew,
+    .ecom-chip.active-renew:hover,
+    .ecom-chip.active-renew:focus,
+    .ecom-chip.active-renew:active {
+      background-color: #C48F3A;
+      border-color: #996B23;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(196, 143, 58, 0.30);
+    }
+
     .ecom-chip:disabled {
       opacity: 0.45;
       text-decoration: line-through;
       cursor: not-allowed;
+    }
+
+    /* Unavailable option combo: dimmed, unclickable, NO strikethrough */
+    .ecom-chip.chip-unavailable {
+      opacity: 0.42;
+      background-color: #efebe0;
+      color: #8a826c;
+      border-color: #cec6b2;
+      text-decoration: none !important;
+      cursor: not-allowed;
+      box-shadow: none;
     }
 
     .ecom-price-display {
@@ -1487,7 +1507,8 @@
     let ecomState = {
       item: null,
       sectionIdx: 0,
-      planIdx: 0
+      planIdx: 0,
+      accountType: 'Akun Buyyer'
     };
 
     function tryNextExt(imgEl, baseName, exts) {
@@ -1548,12 +1569,12 @@
         },
         {
           name: 'YOUTUBE',
-          note: 'Kalo mau pake acc seller +7k ya (kecuali Mix Plan gabisa pake acc seller).',
+          accountOption: true,
           sections: [
-            { title: 'Famplan renew', items: ['1 bulan — 8.000', '2 bulan — 15.000', '3 bulan — 22.000'] },
-            { title: 'Indplan renew', items: ['3 bulan — 30.000'] },
-            { title: 'Indplan no renew', items: ['1 bulan — 20.000', '2 bulan — 38.000', '3 bulan — 55.000'] },
-            { title: 'Mix Plan', items: ['2 bulan — 30.000', '3 bulan — 45.000', '5 bulan — 55.000'] }
+            { title: 'Famplan Renewal', group: 'Famplan', tier: 'Renewal', items: ['1 bulan — 8.000', '2 bulan — 15.000', '3 bulan — 22.000'] },
+            { title: 'Indplan Renewal', group: 'Indplan', tier: 'Renewal', items: ['3 bulan — 30.000'] },
+            { title: 'Indplan No Renewal', group: 'Indplan', tier: 'No Renewal', items: ['1 bulan — 20.000', '2 bulan — 38.000', '3 bulan — 55.000'] },
+            { title: 'Mixplan', group: 'Mixplan', items: ['2 bulan — 30.000', '3 bulan — 45.000', '5 bulan — 55.000'] }
           ]
         },
         {
@@ -1614,11 +1635,11 @@
       ],
       editing: [
         {
-          name: 'CAPCUT',
+          name: 'CAPCUT PRO',
           sections: [
-            { title: 'Sharing 3U Pro', group: 'Sharing', tier: 'Pro', sub: '3U', items: ['1 hari — 6.000', '3 hari — 8.000', '5 hari — 10.000', '7 hari — 13.000', '1 bulan — 18.000'] },
-            { title: 'Sharing 2U Pro', group: 'Sharing', tier: 'Pro', sub: '2U', items: ['1 hari — 8.000', '3 hari — 10.000', '5 hari — 12.000', '7 hari — 15.000', '1 bulan — 25.000'] },
-            { title: 'Private Pro', group: 'Private', tier: 'Pro', sub: null, items: ['1 hari — 10.000', '3 hari — 15.000', '7 hari — 18.000', '1 bulan — 45.000'] }
+            { title: 'Sharing 3U', group: 'Sharing', sub: '3U', items: ['1 hari — 6.000', '3 hari — 8.000', '5 hari — 10.000', '7 hari — 13.000', '1 bulan — 18.000'] },
+            { title: 'Sharing 2U', group: 'Sharing', sub: '2U', items: ['1 hari — 8.000', '3 hari — 10.000', '5 hari — 12.000', '7 hari — 15.000', '1 bulan — 25.000'] },
+            { title: 'Private', group: 'Private', sub: null, items: ['1 hari — 10.000', '3 hari — 15.000', '7 hari — 18.000', '1 bulan — 45.000'] }
           ]
         },
         {
@@ -1665,7 +1686,8 @@
         {
           name: 'DAZZ CAM',
           sections: [
-            { title: 'Sharing', items: ['Lifetime garansi 6 bulan — 17.000', 'Lifetime garansi 12 bulan — 22.000'] }
+            { title: 'Sharing Garansi 6 bulan', group: 'Sharing', sub: '6 bulan', items: ['Lifetime — 17.000'] },
+            { title: 'Sharing Garansi 12 bulan', group: 'Sharing', sub: '12 bulan', items: ['Lifetime — 22.000'] }
           ]
         },
         {
@@ -1680,7 +1702,7 @@
         {
           name: 'SPOTIFY',
           sections: [
-            { title: 'Famplan', group: 'Famplan', sub: null, items: ['7 hari — 10.000', '1 bulan — 25.000', '2 bulan — 45.000', '3 bulan — 55.000'] },
+            { title: 'Famplan Garansi', group: 'Famplan', sub: 'Garansi', items: ['7 hari — 10.000', '1 bulan — 25.000', '2 bulan — 45.000', '3 bulan — 55.000'] },
             { title: 'Indplan Garansi', group: 'Indplan', sub: 'Garansi', items: ['1 bulan — 30.000', '2 bulan — 50.000', '3 bulan — 60.000', '6 bulan — 80.000'] },
             { title: 'Indplan No Garansi', group: 'Indplan', sub: 'No Garansi', items: ['1 bulan — 20.000', '3 bulan — 35.000'] }
           ]
@@ -1750,6 +1772,7 @@
       'loklok': ['loklok.JPG', 'Loklok.JPG', 'loklok.PNG', 'loklok.jpg'],
       'hbo max': ['hbomax.JPG', 'HBO Max.JPG', 'hbomax.PNG', 'hbomax.jpg'],
       'capcut': ['Capcut.JPG', 'capcut.jpg'],
+      'capcut pro': ['Capcut.JPG', 'capcut.jpg'],
       'canva': ['Canva.JPG', 'canva.jpg'],
       'vsco': ['Vsco.JPG', 'VSCO.JPG', 'vsco.jpg'],
       'picsart': ['Picsart.JPG', 'picsart.jpg'],
@@ -1865,11 +1888,23 @@
       ecomState = {
         item,
         sectionIdx: 0,
-        planIdx: firstAvailablePlan
+        planIdx: firstAvailablePlan,
+        accountType: 'Akun Buyyer'
       };
 
       renderEcomProductView();
       document.getElementById('orderWhatsAppBtn').href = buildWhatsAppUrl('Halo Ochy, aku mau order ' + item.name);
+    }
+
+    function selectEcomAccount(accType) {
+      if (!ecomState.item) return;
+      const activeSec = (ecomState.item.sections || [])[ecomState.sectionIdx];
+      if (accType === 'Akun Seller' && activeSec && activeSec.group === 'Mixplan') {
+        ecomState.accountType = 'Akun Buyyer';
+      } else {
+        ecomState.accountType = accType;
+      }
+      renderEcomProductView();
     }
 
     function selectEcomSection(secIdx) {
@@ -1898,6 +1933,9 @@
         }
       }
       ecomState.planIdx = nextPlanIdx;
+      if (sec && sec.group === 'Mixplan') {
+        ecomState.accountType = 'Akun Buyyer';
+      }
       renderEcomProductView();
     }
 
@@ -1935,12 +1973,23 @@
       if (!rawPlan) return null;
       const parsed = parsePlanEntry(rawPlan);
       if (parsed.isSoldOut) return null;
+
+      let finalPriceNum = parsed.priceNum;
+      let finalPackageName = sec.title;
+      if (ecomState.item.accountOption) {
+        const effectiveAccount = sec.group === 'Mixplan' ? 'Akun Buyyer' : (ecomState.accountType || 'Akun Buyyer');
+        if (effectiveAccount === 'Akun Seller' && finalPriceNum > 0) {
+          finalPriceNum += 7000;
+        }
+        finalPackageName = `${sec.title} • ${effectiveAccount}`;
+      }
+
       return {
         productName: ecomState.item.name,
-        packageName: sec.title,
+        packageName: finalPackageName,
         duration: parsed.duration || '-',
-        priceStr: parsed.priceStr || '',
-        priceNum: parsed.priceNum
+        priceStr: finalPriceNum ? formatRupiah(finalPriceNum) : (parsed.priceStr || ''),
+        priceNum: finalPriceNum
       };
     }
 
@@ -1955,8 +2004,15 @@
       const activePlanRaw = plans[ecomState.planIdx];
       const activePlan = activePlanRaw ? parsePlanEntry(activePlanRaw) : { duration: '-', priceStr: '', priceNum: 0, isSoldOut: true };
 
-      const priceDisplay = activePlan.priceNum
-        ? formatRupiah(activePlan.priceNum)
+      const isMixplan = activeSec.group === 'Mixplan';
+      const effectiveAccount = item.accountOption
+        ? (isMixplan ? 'Akun Buyyer' : (ecomState.accountType || 'Akun Buyyer'))
+        : null;
+      const sellerAddon = item.accountOption && effectiveAccount === 'Akun Seller' ? 7000 : 0;
+      const finalPriceNum = activePlan.priceNum ? activePlan.priceNum + sellerAddon : 0;
+
+      const priceDisplay = finalPriceNum
+        ? formatRupiah(finalPriceNum)
         : (activePlan.priceStr ? (activePlan.priceStr.toLowerCase().startsWith('rp') || activePlan.priceStr.startsWith('+') ? activePlan.priceStr : 'Rp' + activePlan.priceStr) : 'Tanyakan admin');
 
       const hasGroups = sections.some((s) => s.group);
@@ -1965,37 +2021,57 @@
       if (hasGroups) {
         const groups = [...new Set(sections.map((s) => s.group).filter(Boolean))];
         const curGroup = activeSec.group || groups[0];
+        const groupLabel = item.accountOption ? 'Pilih Paket' : 'Tipe Akun';
         const groupChips = groups.map((g) => {
           const isAct = g === curGroup;
           const safeG = g.replace(/'/g, "\\'");
           return `<button type="button" class="ecom-chip ${isAct ? 'active-pkg' : ''}" onclick="selectEcomGroup('${safeG}')">${g}</button>`;
         }).join('');
-        selectorHTML += `<div><div class="ecom-label"><i class="fa-solid fa-layer-group text-[#397EA7]"></i> Tipe Akun</div><div class="ecom-chips-wrap">${groupChips}</div></div>`;
+        selectorHTML += `<div><div class="ecom-label"><i class="fa-solid fa-layer-group text-[#397EA7]"></i> ${groupLabel}</div><div class="ecom-chips-wrap">${groupChips}</div></div>`;
 
         const inGroup = sections.filter((s) => s.group === curGroup);
-        const tiers = [...new Set(inGroup.map((s) => s.tier).filter(Boolean))];
+
+        // Collect ALL unique tiers across the ENTIRE product's sections
+        const allTiers = [...new Set(sections.map((s) => s.tier).filter(Boolean))];
+        const availableTiers = [...new Set(inGroup.map((s) => s.tier).filter(Boolean))];
         let curTier = null;
-        if (tiers.length > 0) {
-          curTier = activeSec.tier || tiers[0];
-          const tierChips = tiers.map((t) => {
-            const isAct = t === curTier;
+        if (allTiers.length > 0) {
+          curTier = activeSec.tier && availableTiers.includes(activeSec.tier) ? activeSec.tier : (availableTiers[0] || null);
+          const tierLabel = item.accountOption ? 'Perpanjangan' : 'Paket';
+          const tierIcon = item.accountOption ? 'fa-rotate' : 'fa-tags';
+          const tierIconColor = item.accountOption ? 'text-[#996B23]' : 'text-[#397EA7]';
+          const tierActiveClass = item.accountOption ? 'active-renew' : 'active-pkg';
+          const tierChips = allTiers.map((t) => {
+            const isAvailable = availableTiers.includes(t);
+            const isAct = isAvailable && t === curTier;
             const safeG = curGroup.replace(/'/g, "\\'");
             const safeT = t.replace(/'/g, "\\'");
-            return `<button type="button" class="ecom-chip ${isAct ? 'active-pkg' : ''}" onclick="selectEcomTier('${safeG}', '${safeT}')">${t}</button>`;
+            if (!isAvailable) {
+              return `<button type="button" class="ecom-chip chip-unavailable" disabled>${t}</button>`;
+            }
+            return `<button type="button" class="ecom-chip ${isAct ? tierActiveClass : ''}" onclick="selectEcomTier('${safeG}', '${safeT}')">${t}</button>`;
           }).join('');
-          selectorHTML += `<div><div class="ecom-label"><i class="fa-solid fa-tags text-[#397EA7]"></i> Paket</div><div class="ecom-chips-wrap">${tierChips}</div></div>`;
+          selectorHTML += `<div><div class="ecom-label"><i class="fa-solid ${tierIcon} ${tierIconColor}"></i> ${tierLabel}</div><div class="ecom-chips-wrap">${tierChips}</div></div>`;
         }
 
+        // Collect ALL unique subs across the ENTIRE product's sections
         const inTier = curTier ? inGroup.filter((s) => s.tier === curTier) : inGroup;
-        const subs = [...new Set(inTier.map((s) => s.sub).filter(Boolean))];
-        if (subs.length > 0) {
-          const curSub = activeSec.sub || subs[0];
-          const subLabel = subs.every((x) => /^\d+[uU]$/.test(x) || x.includes('P')) ? 'Kapasitas' : 'Varian';
-          const subChips = subs.map((sb) => {
-            const isAct = sb === curSub;
+        const allSubs = [...new Set(sections.map((s) => s.sub).filter(Boolean))];
+        const availableSubs = [...new Set(inTier.map((s) => s.sub).filter(Boolean))];
+        if (allSubs.length > 0) {
+          const curSub = activeSec.sub && availableSubs.includes(activeSec.sub) ? activeSec.sub : (availableSubs[0] || null);
+          const subLabel = allSubs.every((x) => /^\d+[uU]$/.test(x) || x.includes('P'))
+            ? 'Kapasitas'
+            : (allSubs.every((x) => x.toLowerCase().includes('bulan')) ? 'Garansi' : 'Varian');
+          const subChips = allSubs.map((sb) => {
+            const isAvailable = availableSubs.includes(sb);
+            const isAct = isAvailable && sb === curSub;
             const safeG = curGroup.replace(/'/g, "\\'");
             const safeT = curTier ? curTier.replace(/'/g, "\\'") : '';
             const safeSb = sb.replace(/'/g, "\\'");
+            if (!isAvailable) {
+              return `<button type="button" class="ecom-chip chip-unavailable" disabled>${sb}</button>`;
+            }
             return `<button type="button" class="ecom-chip ${isAct ? 'active-sub' : ''}" onclick="selectEcomSub('${safeG}', '${safeT}', '${safeSb}')">${sb}</button>`;
           }).join('');
           selectorHTML += `<div><div class="ecom-label"><i class="fa-solid fa-sliders text-[#576630]"></i> ${subLabel}</div><div class="ecom-chips-wrap">${subChips}</div></div>`;
@@ -2008,6 +2084,23 @@
           })
           .join('');
         selectorHTML += `<div><div class="ecom-label"><i class="fa-solid fa-layer-group text-[#397EA7]"></i> Pilih Paket</div><div class="ecom-chips-wrap">${pkgChipsHTML}</div></div>`;
+      }
+
+      if (item.accountOption) {
+        const buyerActive = effectiveAccount === 'Akun Buyyer';
+        const sellerActive = effectiveAccount === 'Akun Seller';
+        const sellerChipHTML = isMixplan
+          ? `<button type="button" class="ecom-chip chip-unavailable" disabled>Akun Seller</button>`
+          : `<button type="button" class="ecom-chip ${sellerActive ? 'active-sub' : ''}" onclick="selectEcomAccount('Akun Seller')">Akun Seller</button>`;
+        selectorHTML += `
+          <div>
+            <div class="ecom-label"><i class="fa-solid fa-user-check text-[#576630]"></i> Pilih Akun</div>
+            <div class="ecom-chips-wrap">
+              <button type="button" class="ecom-chip ${buyerActive ? 'active-sub' : ''}" onclick="selectEcomAccount('Akun Buyyer')">Akun Buyyer</button>
+              ${sellerChipHTML}
+            </div>
+          </div>
+        `;
       }
 
       const durChipsHTML = plans
@@ -2087,7 +2180,6 @@
       const endX = endRect.left + endRect.width / 2;
       const endY = endRect.top + endRect.height / 2;
 
-      // Control point arcs cleanly above both points with slight horizontal offset
       const ctrlX = startX + (endX - startX) * 0.35 + (endX >= startX ? -35 : 35);
       const ctrlY = Math.min(startY, endY) - 110;
 
@@ -2108,12 +2200,10 @@
         const rawT = Math.min(elapsed / duration, 1);
         const t = easeInOutQuad(rawT);
 
-        // Quadratic Bézier position
         const inv = 1 - t;
         const x = inv * inv * startX + 2 * inv * t * ctrlX + t * t * endX;
         const y = inv * inv * startY + 2 * inv * t * ctrlY + t * t * endY;
 
-        // Apex scale pop: 0.85 -> 1.18 -> 0.32
         let scale;
         if (rawT < 0.45) {
           scale = 0.85 + (1.18 - 0.85) * (rawT / 0.45);
@@ -2121,10 +2211,7 @@
           scale = 1.18 + (0.32 - 1.18) * ((rawT - 0.45) / 0.55);
         }
 
-        // Gentle directional tilt
         const tilt = Math.sin(rawT * Math.PI) * (endX >= startX ? 14 : -14);
-
-        // Slight fade right before landing
         const opacity = rawT > 0.86 ? 1 - (rawT - 0.86) / 0.14 : 1;
 
         pill.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale}) rotate(${tilt}deg)`;
