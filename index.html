@@ -682,55 +682,78 @@
       font-weight: 500 !important;
     }
 
-    /* Double-Box Product Cards */
-    .photo-frame {
+    /* === 2-COLUMN VERTICAL PRODUCT CARD (Roomy & Legible on iPhone) === */
+    .product-card-vertical {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 8px 10px;
       background-color: #ffffff;
       border: 1.8px solid var(--travertine);
-      border-radius: 12px;
-      padding: 6px;
+      border-radius: 14px;
       box-shadow: 0 4px 12px rgba(181, 172, 143, 0.24);
-      cursor: default;
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .square-photo-box {
+    .product-card-vertical:hover {
+      background-color: #f4f9fd;
+      border-color: var(--cendre-blue);
+      box-shadow: 0 6px 14px rgba(57, 126, 167, 0.18);
+      transform: translateY(-1.5px);
+    }
+
+    .product-card-vertical:active {
+      transform: translateY(0);
+    }
+
+    .product-card-logo {
       width: 100%;
       aspect-ratio: 1 / 1;
+      border-radius: 10px;
       border: 1.8px dashed var(--travertine);
-      border-radius: 8px;
       background-color: var(--box-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .product-card-info {
+      width: 100%;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      cursor: default;
+      gap: 3px;
     }
 
-    .item-name-tag {
-      margin-top: 6px;
-      background-color: var(--box-cream);
-      border: 1.5px solid var(--travertine);
-      border-radius: 8px;
-      padding: 6px 8px;
-      text-align: center;
+    .product-card-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: clamp(0.84rem, 3.6vw, 0.96rem);
+      font-weight: 700;
       color: var(--cendre-dark);
-      box-shadow: 0 3px 8px rgba(181, 172, 143, 0.2);
-      touch-action: manipulation;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      letter-spacing: 0.1px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      width: 100%;
     }
 
-    .item-name-tag:hover {
-      background-color: #eef5fb;
-      border-color: var(--cendre-blue);
-      transform: translateY(-1px);
-    }
-
-    .item-name-tag:active {
-      transform: translateY(0);
+    .product-card-price {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(0.76rem, 3.2vw, 0.86rem);
+      font-weight: 600;
+      color: var(--cherries-jubilee);
+      letter-spacing: 0px;
+      line-height: 1.2;
+      white-space: nowrap;
+      width: 100%;
     }
 
     /* === E-COMMERCE SELECTOR === */
@@ -822,6 +845,170 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    /* === PRODUCT DESCRIPTION ACCORDION === */
+    .product-info-accordion {
+      margin-top: 2px;
+      background-color: #FAF8F3;
+      border: 1.5px dashed var(--travertine);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .product-info-accordion.open {
+      background-color: #ffffff;
+      border-style: solid;
+      border-color: var(--cendre-blue);
+    }
+
+    .accordion-trigger-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: left;
+    }
+
+    .accordion-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .accordion-title-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--cendre-dark);
+      line-height: 1.2;
+    }
+
+    .accordion-chevron {
+      color: var(--cendre-blue);
+      font-size: 0.78rem;
+      flex-shrink: 0;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .product-info-accordion.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease, opacity 0.22s ease;
+    }
+
+    .product-info-accordion.open .accordion-body {
+      max-height: 2000px;
+      opacity: 1;
+    }
+
+    .accordion-content-inner {
+      padding: 10px 12px 12px;
+      border-top: 1.5px dashed var(--travertine);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.48;
+      color: var(--text-main);
+      text-align: left;
+    }
+
+    .accordion-content-inner ul {
+      margin: 4px 0 0;
+      padding-left: 1.15rem;
+      list-style-type: disc;
+    }
+
+    .accordion-content-inner li {
+      margin-bottom: 4px;
+    }
+
+    .accordion-content-inner li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* === MINI GAME ICONS GRID (PAPA'S TO GO 17 GAMES) === */
+    .games-showcase-box {
+      background-color: #ffffff;
+      border: 1.5px dashed var(--travertine);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .games-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 360px) {
+      .games-mini-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .game-mini-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .game-mini-icon {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1.5px dashed var(--travertine);
+      background-color: #FAF8F3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(181, 172, 143, 0.2);
+    }
+
+    .game-mini-badge-new {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: var(--cherries-jubilee);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.54rem;
+      font-weight: 700;
+      padding: 2px 4px;
+      border-radius: 999px;
+      line-height: 1;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(161, 34, 82, 0.35);
+      letter-spacing: 0.2px;
+    }
+
+    .game-mini-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--cendre-dark);
+      line-height: 1.15;
+      width: 100%;
+      word-break: break-word;
     }
 
     /* Search Bar Styling */
@@ -1075,9 +1262,9 @@
           <div class="unified-card-inner">
             <!-- Navigation Tab Bar -->
             <nav class="symmetrical-tab-bar" aria-label="Main navigation tabs">
-              <button type="button" class="tab-btn active" data-tab="about" onclick="switchTab('about')">about</button>
+              <button type="button" class="tab-btn" data-tab="about" onclick="switchTab('about')">about</button>
               <button type="button" class="tab-btn" data-tab="information" onclick="switchTab('information')">information</button>
-              <button type="button" class="tab-btn" data-tab="pricelist" onclick="switchTab('pricelist')">pricelist</button>
+              <button type="button" class="tab-btn active" data-tab="pricelist" onclick="switchTab('pricelist')">pricelist</button>
               <button type="button" id="cartNavBtn" class="cart-nav-btn" onclick="openCartModal()" aria-label="Buka Keranjang" title="Keranjang">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <span id="cartBadge" class="cart-badge hidden">0</span>
@@ -1085,7 +1272,7 @@
             </nav>
 
             <!-- Profile Banner (Shown ONLY on About tab) -->
-            <div id="profileBannerSection" class="profile-banner">
+            <div id="profileBannerSection" class="profile-banner hidden">
               <div class="profile-header-banner">
                 <img
                   src="banner.JPEG"
@@ -1129,7 +1316,7 @@
             </div>
 
             <!-- TAB 1: ABOUT -->
-            <div id="tab-about" class="tab-panel about-contact-area">
+            <div id="tab-about" class="tab-panel hidden about-contact-area">
               <div class="w-full flex flex-col gap-2.5">
                 <div class="contact-caption">Contact me</div>
                 <a href="https://wa.me/6289502748672" target="_blank" rel="noopener noreferrer" class="split-btn btn-cherry">
@@ -1236,9 +1423,9 @@
                   <span class="split-btn-icon"><i class="fa-solid fa-headphones"></i></span>
                   <span class="split-btn-label">Listening</span>
                 </button>
-                <button type="button" disabled class="split-btn btn-muted-cendre cursor-not-allowed">
+                <button type="button" onclick="openPricelistCategory('games')" class="split-btn btn-muted-cendre">
                   <span class="split-btn-icon"><i class="fa-solid fa-gamepad"></i></span>
-                  <span class="split-btn-label">Games (coming soon)</span>
+                  <span class="split-btn-label">Games</span>
                 </button>
               </div>
             </div>
@@ -1270,8 +1457,8 @@
             <div id="product-price-detail" class="tab-panel hidden p-4">
               <div class="flex items-center justify-between gap-2 pb-2.5 mb-2 -mx-4 px-4 border-b-[1.8px] border-dashed border-[#B5AC8F]">
                 <div class="flex items-center gap-2">
-                  <span id="productBadge" class="sage-badge">N</span>
-                  <span id="productDetailTitle" class="section-title" style="font-size: 1.25rem; font-weight: 700;">Netflix</span>
+                  <span id="productBadge" class="sage-badge">G</span>
+                  <span id="productDetailTitle" class="section-title" style="font-size: 1.25rem; font-weight: 700;">PAPA'S TO GO</span>
                 </div>
                 <button type="button" onclick="backToCategoryItems()" class="bg-[#FAF8F3] hover:bg-[#F3EFE6] text-[#2a6183] border-2 border-[#397EA7] rounded-full px-3 py-1 text-xs font-bold cursor-pointer transition">
                   ← Back
@@ -1492,7 +1679,7 @@
   </div>
 
   <script>
-    let currentCategory = 'streaming';
+    let currentCategory = 'games';
     const WA_PHONE = '6289502748672';
 
     // === KONFIGURASI TELEGRAM BOT ===
@@ -1529,7 +1716,7 @@
       return 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(message);
     }
 
-    // Data Pricelist Lengkap (27 Aplikasi)
+    // Data Pricelist Lengkap (27 Aplikasi + Kategori Games: PAPA'S TO GO)
     const pricelistData = {
       streaming: [
         {
@@ -1691,7 +1878,7 @@
           ]
         },
         {
-          name: 'Ibis Paint X',
+          name: 'IBIS PAINT X',
           sections: [
             { title: 'Sharing Android', group: 'Sharing', sub: 'Android', items: ['1 tahun — 17.000'] },
             { title: 'Sharing iOS', group: 'Sharing', sub: 'iOS', items: ['1 tahun — 17.000'] }
@@ -1755,8 +1942,263 @@
             { title: 'Plus', items: ['1 bulan — 15.000', '2 bulan — 28.000', '3 bulan — 42.000', '6 bulan — 60.000', '12 bulan — 75.000', '18 bulan — 100.000'] }
           ]
         }
+      ],
+      games: [
+        {
+          name: "PAPA'S TO GO",
+          sections: [
+            { title: '5 Games (Lifetime iOS)', group: 'Lifetime iOS', sub: '5 Games', items: ['Lifetime — 20.000'] },
+            { title: '10 Games (Lifetime iOS)', group: 'Lifetime iOS', sub: '10 Games', items: ['Lifetime — 25.000'] },
+            { title: 'All Bundle 17 Games (Lifetime iOS)', group: 'Lifetime iOS', sub: '17 Games', items: ['Lifetime — 35.000'] }
+          ],
+          gamesList: [
+            "Papa's Bakeria",
+            "Papa's Burgeria",
+            "Papa's Cheeseria",
+            "Papa's Cluckeria",
+            "Papa's Cupcakeria",
+            "Papa's Doggeria",
+            "Papa's Donuteria",
+            "Papa's Freezeria",
+            "Papa's Mocharia",
+            "Papa's Pancakeria",
+            "Papa's Pastaria",
+            "Papa's Pizzeria",
+            "Papa's Scooperia",
+            "Papa's Sushiria",
+            "Papa's Taco Mia",
+            "Papa's Wingeria",
+            "Papa's Paletaria"
+          ]
+        }
       ]
     };
+
+    const PAPAS_GAME_EMOJI = {
+      "papa's bakeria": '🥧',
+      "papa's burgeria": '🍔',
+      "papa's cheeseria": '🧀',
+      "papa's cluckeria": '🍗',
+      "papa's cupcakeria": '🧁',
+      "papa's doggeria": '🌭',
+      "papa's donuteria": '🍩',
+      "papa's freezeria": '🍦',
+      "papa's mocharia": '☕',
+      "papa's pancakeria": '🥞',
+      "papa's pastaria": '🍝',
+      "papa's pizzeria": '🍕',
+      "papa's scooperia": '🍨',
+      "papa's sushiria": '🍣',
+      "papa's taco mia": '🌮',
+      "papa's wingeria": '🍖',
+      "papa's paletaria": '🍧'
+    };
+
+    const PRODUCT_DESCRIPTIONS = {
+      'netflix': `
+        <div class="space-y-2.5">
+          <div>
+            <div class="font-bold text-[#2a6183]">Sharing 1P1U (1 Profile 1 User)</div>
+            <ul>
+              <li>1 akun ada 5 profile.</li>
+              <li>Kamu akan mendapat 1 profile dalam 1 akun yang berisikan kamu sendiri.</li>
+              <li>Jika ada 4 orang yang sedang menonton secara bersamaan. Maka 1 orang lainnya harus menunggu orang lain selesai menonton.</li>
+              <li>Hanya boleh login di 1 device (tidak boleh pindah-pindah device).</li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-bold text-[#2a6183]">Sharing 1P2U (1 Profile 2 User)</div>
+            <ul>
+              <li>1 akun ada 5 profile.</li>
+              <li>Kamu akan mendapat 1 profile dalam 1 akun yang berisikan kamu dan customer lain.</li>
+              <li>Jika ada 4 orang yang sedang menonton secara bersamaan. Maka 6 orang lainnya harus menunggu orang lain selesai menonton.</li>
+              <li>Hanya boleh login di 1 device (tidak boleh pindah-pindah device).</li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-bold text-[#2a6183]">Single Screen</div>
+            <ul>
+              <li>1 akun ada 1 profile.</li>
+              <li>Kamu akan mendapat 1 profile dalam 1 akun yang berisikan kamu sendiri.</li>
+              <li>Boleh login di 2 device (tidak boleh pindah-pindah device).</li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-bold text-[#2a6183]">Semi Private</div>
+            <ul>
+              <li>1 akun ada 5 profile.</li>
+              <li>Kamu akan mendapat 1 profile dalam 1 akun yang berisikan kamu sendiri.</li>
+              <li>Jika ada 4 orang yang sedang menonton secara bersamaan. Maka 1 orang lainnya harus menunggu orang lain selesai menonton.</li>
+              <li>Boleh login di 2 device (tidak boleh pindah-pindah device).</li>
+              <li>Hanya boleh aktif menonton di salah satu device.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-bold text-[#2a6183]">Private</div>
+            <ul>
+              <li>1 akun ada 5 profile.</li>
+              <li>Kamu akan mendapat 5 profile dalam 1 akun yang berisikan kamu sendiri.</li>
+              <li>Boleh login di 5 device.</li>
+            </ul>
+          </div>
+        </div>
+      `,
+      'disney+': `
+        <ul>
+          <li><strong>Sharing Premium 6U / 3U:</strong> Akun bersama dengan batas perangkat sesuai paket yang dipilih.</li>
+          <li><strong>Private Basic / Premium:</strong> Akun pribadi penuh, lebih nyaman dan bebas atur profile sendiri.</li>
+        </ul>
+      `,
+      'wetv': `
+        <ul>
+          <li><strong>Biasa / Antilimit 3U:</strong> Nonton drama VIP tanpa iklan, opsi antilimit lebih aman dari kendala limit layar.</li>
+          <li><strong>Private:</strong> Akun khusus untuk kamu sendiri.</li>
+        </ul>
+      `,
+      'viu': `
+        <ul>
+          <li><strong>Sharing Basic / Antilimit:</strong> Akses drama Korea &amp; Asia kualitas HD.</li>
+          <li><strong>Sharing Premium+ 5U:</strong> Fitur lengkap dengan kapasitas lebih longgar.</li>
+        </ul>
+      `,
+      'youtube': `
+        <ul>
+          <li><strong>Famplan / Indplan / Mixplan:</strong> YouTube Premium &amp; YouTube Music bebas iklan.</li>
+          <li><strong>Akun Buyyer / Akun Seller:</strong> Pilih menggunakan akun pribadimu atau akun yang disediakan Ochy (+Rp7.000).</li>
+        </ul>
+      `,
+      'prime video': `
+        <ul>
+          <li><strong>Sharing 4U / 3U:</strong> Akses film &amp; series Amazon Prime Video.</li>
+          <li><strong>Private:</strong> Akun penuh khusus kamu sendiri.</li>
+        </ul>
+      `,
+      'iqiyi': `
+        <ul>
+          <li><strong>Standard / Premium:</strong> Nonton drama &amp; anime VIP iQIYI tanpa iklan dengan kualitas jernih.</li>
+        </ul>
+      `,
+      'vidio platinum': `
+        <ul>
+          <li>Tersedia pilihan <strong>Mobile Only</strong>, <strong>TV Only</strong>, dan <strong>All Device</strong> sesuai kebutuhanmu.</li>
+        </ul>
+      `,
+      'drama box': `
+        <ul>
+          <li>Pilih varian sesuai perangkatmu: <strong>Android</strong> atau <strong>iOS</strong>.</li>
+        </ul>
+      `,
+      'loklok': `
+        <ul>
+          <li><strong>Basic / Standard:</strong> Nonton drama, film, &amp; anime subtitle Indonesia tanpa iklan.</li>
+        </ul>
+      `,
+      'hbo max': `
+        <ul>
+          <li><strong>Standard / Ultimate:</strong> Akses serial &amp; film HBO dengan pilihan Sharing atau Private.</li>
+        </ul>
+      `,
+      'capcut pro': `
+        <ul>
+          <li>Buka semua fitur, efek, font, dan transisi Pro di CapCut.</li>
+        </ul>
+      `,
+      'canva': `
+        <ul>
+          <li><strong>Member / Designer:</strong> Akses elemen Pro Canva untuk tugas &amp; kebutuhan desain harian.</li>
+        </ul>
+      `,
+      'vsco': `
+        <ul>
+          <li>Pilih sesuai perangkat: <strong>Pro (iOS)</strong> atau <strong>Plus (Android)</strong>.</li>
+        </ul>
+      `,
+      'picsart': `
+        <ul>
+          <li>Akses filter, stiker, &amp; tools editing AI Picsart Gold.</li>
+        </ul>
+      `,
+      'wink': `
+        <ul>
+          <li><strong>Private VIP / VIP+:</strong> Perjernih video &amp; edit kecantikan kualitas tinggi.</li>
+        </ul>
+      `,
+      'meitu': `
+        <ul>
+          <li><strong>Private VIP / VIP+:</strong> Akses penuh filter &amp; retouch AI di Meitu.</li>
+        </ul>
+      `,
+      'oldroll': `
+        <ul>
+          <li>Buka semua lensa kamera vintage &amp; analog retro secara lifetime.</li>
+        </ul>
+      `,
+      'dazz cam': `
+        <ul>
+          <li>Akses kamera retro Dazz Cam dengan pilihan garansi <strong>6 bulan</strong> atau <strong>12 bulan</strong>.</li>
+        </ul>
+      `,
+      'ibis paint x': `
+        <ul>
+          <li>Pilih sesuai perangkat: <strong>Android</strong> atau <strong>iOS</strong> (berlaku 1 tahun).</li>
+        </ul>
+      `,
+      'spotify': `
+        <ul>
+          <li>Dengarkan musik bebas iklan &amp; download offline. Pilih <strong>Garansi</strong> untuk perlindungan penuh selama masa aktif.</li>
+        </ul>
+      `,
+      'apple music': `
+        <ul>
+          <li>Akses jutaan lagu kualitas tinggi di Apple Music via <strong>Famplan</strong> atau <strong>Indplan</strong>.</li>
+        </ul>
+      `,
+      'quillbot': `
+        <ul>
+          <li>Akses parafrase &amp; grammar checker premium untuk tugas dan penulisan.</li>
+        </ul>
+      `,
+      'chatgpt': `
+        <ul>
+          <li><strong>Plus / Go:</strong> Akses ChatGPT lebih cepat &amp; cerdas dengan pilihan Sharing atau Private.</li>
+        </ul>
+      `,
+      'grammarly': `
+        <ul>
+          <li>Cek grammar, tone, dan ejaan bahasa Inggris tingkat lanjut secara otomatis.</li>
+        </ul>
+      `,
+      'claude': `
+        <ul>
+          <li>Asisten AI untuk menulis, analisis dokumen panjang, dan coding.</li>
+        </ul>
+      `,
+      'gemini': `
+        <ul>
+          <li><strong>Pro / Plus:</strong> Akses Gemini AI dengan kapasitas lebih tinggi untuk produktivitas harian.</li>
+        </ul>
+      `,
+      "papa's to go": `
+        <ul>
+          <li>Bundle game seri <strong>Papa's To Go</strong> khusus perangkat <strong>iOS (Lifetime)</strong> berisi total <strong>17 game lengkap</strong> (termasuk game baru <em>Papa's Paletaria</em>).</li>
+          <li>Tersedia pilihan <strong>Paket 5 Games (Rp20.000)</strong>, <strong>Paket 10 Games (Rp25.000)</strong>, atau <strong>All Bundle 17 Games (Rp35.000)</strong>.</li>
+          <li>Untuk paket 5 atau 10 games, kamu bebas pilih judul game favoritmu dan kirimkan listnya ke admin via WhatsApp saat konfirmasi ya!</li>
+        </ul>
+      `
+    };
+
+    function getProductDescriptionHTML(productName) {
+      const key = (productName || '').trim().toLowerCase();
+      if (PRODUCT_DESCRIPTIONS[key]) return PRODUCT_DESCRIPTIONS[key];
+      return `<p>Hubungi admin via WhatsApp apabila ada pertanyaan seputar paket <strong>${productName}</strong> ya!</p>`;
+    }
+
+    function toggleProductAccordion(btnEl) {
+      const accordion = btnEl.closest('.product-info-accordion');
+      if (!accordion) return;
+      const isOpen = accordion.classList.toggle('open');
+      btnEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
 
     const PRODUCT_IMAGE_MAP = {
       'netflix': ['Netflix.JPG', 'netflix.jpg'],
@@ -1821,7 +2263,8 @@
         streaming: { title: 'Streaming', badge: 'S' },
         editing: { title: 'Editing', badge: 'E' },
         listening: { title: 'Listening', badge: 'L' },
-        other: { title: 'AI Tools', badge: 'A' }
+        other: { title: 'AI Tools', badge: 'A' },
+        games: { title: 'Games', badge: 'G' }
       };
       document.getElementById('detailCategoryTitle').textContent = labelMap[category].title;
       document.getElementById('detailBadge').textContent = labelMap[category].badge;
@@ -1856,6 +2299,23 @@
 
     function formatRupiah(num) {
       return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function getLowestPriceText(item) {
+      let minPrice = Infinity;
+      (item.sections || []).forEach((sec) => {
+        (sec.items || []).forEach((plan) => {
+          const parsed = parsePlanEntry(plan);
+          if (!parsed.isSoldOut && parsed.priceNum > 0 && parsed.priceNum < minPrice) {
+            minPrice = parsed.priceNum;
+          }
+        });
+      });
+      if (minPrice === Infinity) return 'cek harga';
+      if (minPrice >= 1000 && minPrice % 1000 === 0) {
+        return `mulai dari ${minPrice / 1000}rb`;
+      }
+      return `mulai dari ${formatRupiah(minPrice)}`;
     }
 
     function parsePlanEntry(plan) {
@@ -2031,7 +2491,6 @@
 
         const inGroup = sections.filter((s) => s.group === curGroup);
 
-        // Collect ALL unique tiers across the ENTIRE product's sections
         const allTiers = [...new Set(sections.map((s) => s.tier).filter(Boolean))];
         const availableTiers = [...new Set(inGroup.map((s) => s.tier).filter(Boolean))];
         let curTier = null;
@@ -2054,7 +2513,6 @@
           selectorHTML += `<div><div class="ecom-label"><i class="fa-solid ${tierIcon} ${tierIconColor}"></i> ${tierLabel}</div><div class="ecom-chips-wrap">${tierChips}</div></div>`;
         }
 
-        // Collect ALL unique subs across the ENTIRE product's sections
         const inTier = curTier ? inGroup.filter((s) => s.tier === curTier) : inGroup;
         const allSubs = [...new Set(sections.map((s) => s.sub).filter(Boolean))];
         const availableSubs = [...new Set(inTier.map((s) => s.sub).filter(Boolean))];
@@ -2062,7 +2520,7 @@
           const curSub = activeSec.sub && availableSubs.includes(activeSec.sub) ? activeSec.sub : (availableSubs[0] || null);
           const subLabel = allSubs.every((x) => /^\d+[uU]$/.test(x) || x.includes('P'))
             ? 'Kapasitas'
-            : (allSubs.every((x) => x.toLowerCase().includes('bulan')) ? 'Garansi' : 'Varian');
+            : (allSubs.every((x) => x.toLowerCase().includes('bulan')) ? 'Garansi' : (allSubs.every((x) => x.toLowerCase().includes('games')) ? 'Pilih Paket Bundle' : 'Varian'));
           const subChips = allSubs.map((sb) => {
             const isAvailable = availableSubs.includes(sb);
             const isAct = isAvailable && sb === curSub;
@@ -2115,8 +2573,47 @@
         ? `<div class="text-[11px] font-semibold text-[#576630] bg-[#edf2e8] border border-[#9eb092] rounded-lg px-2.5 py-1.5 leading-snug">*${item.note}</div>`
         : '';
 
+      const descHTML = getProductDescriptionHTML(item.name);
+
+      let gamesGridHTML = '';
+      if (Array.isArray(item.gamesList) && item.gamesList.length > 0) {
+        const miniCards = item.gamesList.map((gameName) => {
+          const gKey = gameName.trim().toLowerCase();
+          const emoji = PAPAS_GAME_EMOJI[gKey] || '🎮';
+          const shortName = gameName.replace(/^Papa's\s+/i, '');
+          const baseFile = shortName.toLowerCase().replace(/\s+/g, '');
+          const isNew = gKey === "papa's paletaria";
+          return `
+            <div class="game-mini-item" title="${gameName}">
+              <div class="game-mini-icon">
+                <img
+                  src="${baseFile}.PNG"
+                  data-attempt="0"
+                  alt="${gameName}"
+                  class="w-full h-full object-cover rounded-[8px]"
+                  onerror="tryNextExt(this, '${baseFile}', ['.png', '.JPG', '.jpg', '.JPEG', '.jpeg'])"
+                />
+                <span style="display:none; align-items:center; justify-content:center; width:100%; height:100%;">${emoji}</span>
+                ${isNew ? '<span class="game-mini-badge-new">NEW</span>' : ''}
+              </div>
+              <span class="game-mini-name">${shortName}</span>
+            </div>
+          `;
+        }).join('');
+
+        gamesGridHTML = `
+          <div class="games-showcase-box">
+            <div class="games-mini-grid">
+              ${miniCards}
+            </div>
+          </div>
+        `;
+      }
+
       container.innerHTML = `
         <div class="cream-text-box text-left space-y-3 p-3.5">
+          ${gamesGridHTML}
+
           ${selectorHTML}
 
           <div>
@@ -2142,6 +2639,22 @@
               <span class="split-btn-icon" style="width:34px;min-width:34px;"><i class="fa-solid fa-cart-plus"></i></span>
               <span class="split-btn-label" style="font-size:0.82rem;">Keranjang</span>
             </button>
+          </div>
+
+          <!-- Accordion Penjelasan Aplikasi (tertutup secara default, terbuka halus saat diklik) -->
+          <div class="product-info-accordion">
+            <button type="button" class="accordion-trigger-btn" aria-expanded="false" onclick="toggleProductAccordion(this)">
+              <span class="accordion-trigger-left">
+                <i class="fa-solid fa-circle-info text-[#397EA7] text-sm shrink-0"></i>
+                <span class="accordion-title-text">Penjelasan ${item.name}</span>
+              </span>
+              <i class="fa-solid fa-chevron-down accordion-chevron"></i>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-content-inner">
+                ${descHTML}
+              </div>
+            </div>
           </div>
         </div>
       `;
@@ -2290,6 +2803,7 @@
     function getAppLogoHTML(productName) {
       const key = (productName || '').trim().toLowerCase();
       const safeAlt = productName.replace(/"/g, '&quot;');
+      const initial = (productName || '?').trim().charAt(0).toUpperCase();
 
       if (resolvedImageCache[key]) {
         return `<img src="${resolvedImageCache[key]}" data-key="${key}" alt="${safeAlt}" class="w-full h-full object-cover" loading="eager" decoding="async" />`;
@@ -2298,9 +2812,8 @@
       const mappedFiles = PRODUCT_IMAGE_MAP[key];
       if (!mappedFiles || mappedFiles.length === 0) {
         return `
-          <div class="w-full h-full flex flex-col items-center justify-center text-[#7a725a]">
-            <i class="fa-regular fa-image text-xl mb-1 text-[#397EA7] opacity-80"></i>
-            <span class="text-xs font-semibold">Foto Produk</span>
+          <div class="w-full h-full flex flex-col items-center justify-center text-[#2a6183] font-bold text-3xl select-none">
+            ${initial === 'P' && key.includes("papa's") ? '🎮' : initial}
           </div>
         `;
       }
@@ -2321,9 +2834,8 @@
           onload="handleProductImgLoad(this)"
           onerror="tryNextProductImg(this)"
         />
-        <div class="w-full h-full flex-col items-center justify-center text-[#7a725a]" style="display:none;">
-          <i class="fa-regular fa-image text-xl mb-1 text-[#397EA7] opacity-80"></i>
-          <span class="text-xs font-semibold">Foto Produk</span>
+        <div class="w-full h-full flex-col items-center justify-center text-[#2a6183] font-bold text-3xl select-none" style="display:none;">
+          ${initial}
         </div>
       `;
     }
@@ -2348,15 +2860,17 @@
         const items = pricelistData[category] || [];
         items.forEach((item, originalIndex) => {
           const safeName = item.name.toLowerCase().replace(/"/g, '&quot;');
+          const lowestPriceText = getLowestPriceText(item);
           cardsHTML.push(`
-            <div class="photo-frame flex flex-col hidden" data-category="${category}" data-name="${safeName}">
-              <div class="square-photo-box relative overflow-hidden">
+            <button type="button" class="product-card-vertical hidden" data-category="${category}" data-name="${safeName}" onclick="openProductPriceDetail('${category}', ${originalIndex})">
+              <div class="product-card-logo">
                 ${getAppLogoHTML(item.name)}
               </div>
-              <button type="button" class="item-name-tag w-full" onclick="openProductPriceDetail('${category}', ${originalIndex})">
-                ${item.name.toUpperCase()}
-              </button>
-            </div>
+              <div class="product-card-info">
+                <div class="product-card-title">${item.name.toUpperCase()}</div>
+                <div class="product-card-price">${lowestPriceText}</div>
+              </div>
+            </button>
           `);
         });
       });
@@ -2378,7 +2892,7 @@
       const emptyState = document.getElementById('pricelistEmptyState');
       const keyword = searchQuery.trim().toLowerCase();
 
-      const cards = grid.querySelectorAll('.photo-frame[data-category]');
+      const cards = grid.querySelectorAll('.product-card-vertical[data-category]');
       let visibleCount = 0;
 
       cards.forEach((card) => {
@@ -2772,9 +3286,10 @@
       }
     }
 
-    // Initialize catalog DOM and default tab on load
+    // Initialize catalog DOM and open Pricelist -> Games -> PAPA'S TO GO on load
     initPricelistDOM();
-    switchTab('about');
+    openPricelistCategory('games');
+    openProductPriceDetail('games', 0);
   </script>
 </body>
 </html>
