@@ -1262,9 +1262,9 @@
           <div class="unified-card-inner">
             <!-- Navigation Tab Bar -->
             <nav class="symmetrical-tab-bar" aria-label="Main navigation tabs">
-              <button type="button" class="tab-btn" data-tab="about" onclick="switchTab('about')">about</button>
+              <button type="button" class="tab-btn active" data-tab="about" onclick="switchTab('about')">about</button>
               <button type="button" class="tab-btn" data-tab="information" onclick="switchTab('information')">information</button>
-              <button type="button" class="tab-btn active" data-tab="pricelist" onclick="switchTab('pricelist')">pricelist</button>
+              <button type="button" class="tab-btn" data-tab="pricelist" onclick="switchTab('pricelist')">pricelist</button>
               <button type="button" id="cartNavBtn" class="cart-nav-btn" onclick="openCartModal()" aria-label="Buka Keranjang" title="Keranjang">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <span id="cartBadge" class="cart-badge hidden">0</span>
@@ -1272,7 +1272,7 @@
             </nav>
 
             <!-- Profile Banner (Shown ONLY on About tab) -->
-            <div id="profileBannerSection" class="profile-banner hidden">
+            <div id="profileBannerSection" class="profile-banner">
               <div class="profile-header-banner">
                 <img
                   src="banner.JPEG"
@@ -1316,7 +1316,7 @@
             </div>
 
             <!-- TAB 1: ABOUT -->
-            <div id="tab-about" class="tab-panel hidden about-contact-area">
+            <div id="tab-about" class="tab-panel about-contact-area">
               <div class="w-full flex flex-col gap-2.5">
                 <div class="contact-caption">Contact me</div>
                 <a href="https://wa.me/6289502748672" target="_blank" rel="noopener noreferrer" class="split-btn btn-cherry">
@@ -2230,7 +2230,8 @@
       'claude': ['Claude.JPG', 'claude.jpg'],
       'gemini': ['Gemini.JPG', 'gemini.jpg'],
       'spotify': ['Spotify.JPG', 'spotify.jpg', 'Spotify.PNG', 'spotify.png'],
-      'apple music': ['AppleMusic.JPG', 'Apple Music.JPG', 'applemusic.jpg', 'AppleMusic.PNG', 'applemusic.png']
+      'apple music': ['AppleMusic.JPG', 'Apple Music.JPG', 'applemusic.jpg', 'AppleMusic.PNG', 'applemusic.png'],
+      "papa's to go": ['papastogo.PNG', 'papastogo.png', 'papastogo.JPG', 'papastogo.jpg', 'papastogo.JPEG', 'papastogo.jpeg']
     };
 
     const resolvedImageCache = {};
@@ -3286,10 +3287,9 @@
       }
     }
 
-    // Initialize catalog DOM and open Pricelist -> Games -> PAPA'S TO GO on load
+    // Initialize catalog DOM and open About tab on load
     initPricelistDOM();
-    openPricelistCategory('games');
-    openProductPriceDetail('games', 0);
+    switchTab('about');
   </script>
 </body>
 </html>
